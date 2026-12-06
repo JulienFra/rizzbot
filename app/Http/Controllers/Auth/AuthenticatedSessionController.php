@@ -19,7 +19,7 @@ class AuthenticatedSessionController extends Controller
     public function create(Request $request): Response
     {
         return Inertia::render('auth/Login', [
-            'canResetPassword' => Route::has('password.request'),
+            'canResetPassword' => config('auth.password_reset_enabled') && Route::has('password.request'),
             'status' => $request->session()->get('status'),
         ]);
     }

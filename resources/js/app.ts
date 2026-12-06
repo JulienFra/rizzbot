@@ -1,3 +1,7 @@
+// Self-hosted font: no request to a third-party font CDN (GDPR, spec section 7).
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
 import '../css/app.css';
 
 import { createInertiaApp } from '@inertiajs/vue3';
