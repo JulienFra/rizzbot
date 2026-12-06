@@ -27,10 +27,22 @@ class LoginRequest extends FormRequest
      */
     public function rules(): array
     {
+        // Server-side: removing "required" or type="email" in the browser changes nothing.
         return [
-            'email' => ['required', 'string', 'email'],
-            'password' => ['required', 'string'],
+            'email' => ['required', 'string', 'email', 'max:255'],
+            'password' => ['required', 'string', 'max:255'],
+            'remember' => ['sometimes', 'boolean'],
         ];
+    }
+
+    /**
+     * E-mails are stored in lowercase: "Julien@X.be" must log in like "julien@x.be".
+     */
+    protected function prepareForValidation(): void
+    {
+        if (is_string($this->input('email'))) {
+            $this->merge(['email' => mb_strtolower(trim($this->input('email')))]);
+        }
     }
 
     /**
