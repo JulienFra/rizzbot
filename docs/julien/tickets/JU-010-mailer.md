@@ -1,7 +1,7 @@
 ---
 id: JU-010
 titre: Configurer un vrai mailer pour réactiver « mot de passe oublié »
-statut: ouvert
+statut: abandonné
 branche: feature/mailer
 créé: 2026-12-06
 mis-à-jour: 2026-12-06
@@ -21,3 +21,4 @@ O3 exige le « mot de passe oublié » du starter kit. En production, `MAIL_MAIL
 ## Journal du ticket
 
 - 2026-12-06 : créé après l'audit de sécurité.
+- 2026-12-06 : abandonné. Julien ne veut pas d'envoi d'e-mail ; « mot de passe oublié » reste désactivé (D-004).
