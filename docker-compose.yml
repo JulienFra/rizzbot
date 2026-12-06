@@ -1,0 +1,64 @@
+name: rizzbot
+
+x-app: &app
+  image: rizzbot-app:latest
+  env_file: .env
+  restart: unless-stopped
+  networks: [internal]
+
+services:
+  app:
+    <<: *app
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Runs the Laravel scheduler (matches:purge, section 7 of the spec).
+  scheduler:
+    <<: *app
+    command: ["php", "artisan", "schedule:work"]
+    depends_on:
+      app:
+        condition: service_started
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: web
+    image: rizzbot-web:latest
+    restart: unless-stopped
+    depends_on: [app]
+    # Loopback only: the host nginx is the only public entry point.
+    ports:
+      - "127.0.0.1:8081:80"
+    networks: [internal]
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-rizzbot}
+      POSTGRES_USER: ${DB_USERNAME:-rizzbot}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # No "ports": the database is only reachable on the internal network.
+    networks: [internal]
+
+volumes:
+  pgdata:
+
+networks:
+  internal:

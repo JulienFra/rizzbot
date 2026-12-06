@@ -2,14 +2,13 @@
 
 ## Où j'en suis
 
-Le dépôt est créé : Laravel 12 + starter kit Vue, kit agents, cahier des charges (budget corrigé) et décisions D-001 à D-003, sur `feature/setup`. Rien n'est encore en production, et le planning du membre A (Docker/VPS, domaine) est en retard d'environ 4 jours. La revue n°2 a lieu le 15 décembre.
+La base du dépôt est sur `main` (PR #1 fusionnée). La configuration Docker est écrite et testée en local sur `feature/docker` (4 conteneurs, migrations, inscription réelle) ; le guide de déploiement est dans `deploy/README.md`. Rien n'est encore en production, et la revue n°2 a lieu le 15 décembre.
 
 ## Tickets ouverts
 
 | Ticket | Sujet | Statut |
 | --- | --- | --- |
-| JU-001 | Dépôt, kit agents, cahier des charges, décisions | en cours |
-| JU-002 | Docker Compose et déploiement VPS | ouvert (prioritaire) |
+| JU-002 | Docker Compose et déploiement VPS | en cours (prioritaire) |
 | JU-003 | Migrations, modèles, seeders | ouvert |
 | JU-004 | Onboarding DatingProfile + case 18 ans | ouvert |
 | JU-005 | Policies + middleware admin | ouvert |
@@ -20,6 +19,5 @@ Le dépôt est créé : Laravel 12 + starter kit Vue, kit agents, cahier des cha
 
 ## Prochaine action
 
-1. Créer le dépôt GitHub, pousser `main` et `feature/setup`, ajouter `Florentin28` comme collaborateur et ouvrir la PR de JU-001.
-2. Se mettre d'accord avec Florentin sur l'interface d'`AiClient` et des modèles `AiCall`/`Setting` (JU-003 et JU-006 en dépendent).
-3. Démarrer JU-002 (Docker + VPS) sur `feature/docker`.
+1. Ouvrir la PR de `feature/docker`, puis suivre `deploy/README.md` sur le VPS (première installation, nginx de l'hôte, Certbot).
+2. Se mettre d'accord avec Florentin sur l'interface d'`AiClient` et des modèles `AiCall`/`Setting`, puis démarrer JU-003.
