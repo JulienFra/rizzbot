@@ -13,6 +13,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // The app is only reachable through the host nginx and the internal nginx
+        // (web is bound to 127.0.0.1), so trust their X-Forwarded-* headers.
+        // Without this, generated URLs would be http:// behind HTTPS.
+        $middleware->trustProxies(at: '*');
+
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,

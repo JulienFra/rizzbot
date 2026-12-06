@@ -38,7 +38,18 @@ Les tests utilisent toujours `AI_DRIVER=fake` : aucun appel à OpenRouter.
 
 À venir avec les seeders (ticket JU-003) : `admin@rizzbot.test`, `free@rizzbot.test`, `premium@rizzbot.test`.
 
+## Lancer avec Docker (comme en production)
+
+```bash
+cp .env.example .env     # DB_HOST=db, DB_PASSWORD=... ; APP_KEY via php artisan key:generate --show
+docker compose up -d --build
+docker compose exec -T app php artisan migrate --force
+# http://127.0.0.1:8081
+```
+
 ## Déploiement
+
+Guide complet (première installation sur le VPS, nginx de l'hôte, Certbot, dépannage) : [`deploy/README.md`](deploy/README.md).
 
 GitHub Flow : une branche `feature/<nom>` par fonctionnalité, une PR relue par l'autre membre, puis un merge sur `main`, qui déploie automatiquement sur le VPS (`deploy.yml`, à venir). Le `.env` de production n'existe que sur le VPS.
 
