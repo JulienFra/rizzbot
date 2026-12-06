@@ -114,4 +114,22 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Password Reset Availability
+    |--------------------------------------------------------------------------
+    |
+    | With the "log" mailer, reset e-mails (and their secret links) are only
+    | written to the logs. In production this would leak reset tokens into
+    | the container logs while users never receive the e-mail, so the
+    | feature stays off until a real mailer is configured.
+    | AUTH_PASSWORD_RESET=true|false forces the value.
+    |
+    */
+
+    'password_reset_enabled' => (bool) env(
+        'AUTH_PASSWORD_RESET',
+        env('APP_ENV') !== 'production' || env('MAIL_MAILER', 'log') !== 'log',
+    ),
+
 ];
