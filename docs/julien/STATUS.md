@@ -2,14 +2,13 @@
 
 ## Où j'en suis
 
-La base du dépôt est sur `main` (PR #1 fusionnée). La configuration Docker est écrite et testée en local sur `feature/docker` (4 conteneurs, migrations, inscription réelle) ; le guide de déploiement est dans `deploy/README.md`. Rien n'est encore en production, et la revue n°2 a lieu le 15 décembre.
+RizzBot est en production sur https://rizzbot.82-25-58-90.sslip.io (starter kit, HTTPS, Docker sur le VPS, déploiement manuel en attendant le `deploy.yml` de Florentin). Le domaine métier n'existe pas encore. La revue n°2 a lieu le 15 décembre.
 
 ## Tickets ouverts
 
 | Ticket | Sujet | Statut |
 | --- | --- | --- |
-| JU-002 | Docker Compose et déploiement VPS | en cours (prioritaire) |
-| JU-003 | Migrations, modèles, seeders | ouvert |
+| JU-003 | Migrations, modèles, seeders | ouvert (prochain) |
 | JU-004 | Onboarding DatingProfile + case 18 ans | ouvert |
 | JU-005 | Policies + middleware admin | ouvert |
 | JU-006 | F1 Rizz du jour | ouvert |
@@ -19,5 +18,6 @@ La base du dépôt est sur `main` (PR #1 fusionnée). La configuration Docker es
 
 ## Prochaine action
 
-1. Ouvrir la PR de `feature/docker`, puis suivre `deploy/README.md` sur le VPS (première installation, nginx de l'hôte, Certbot).
-2. Se mettre d'accord avec Florentin sur l'interface d'`AiClient` et des modèles `AiCall`/`Setting`, puis démarrer JU-003.
+1. Fusionner la PR #3 (fix `.env.example`).
+2. Se mettre d'accord avec Florentin sur les modèles `AiCall`/`Setting` et l'interface d'`AiClient` (JU-003 et JU-006 en dépendent).
+3. Démarrer JU-003 sur `feature/domaine` (§4 du cahier des charges).
