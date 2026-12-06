@@ -46,12 +46,26 @@ const submit = () => {
 
         <SettingsLayout>
             <div class="flex flex-col space-y-6">
-                <HeadingSmall title="Profile information" description="Update your name and email address" />
+                <HeadingSmall title="Mon profil" description="Modifie ton pseudo et ton adresse e-mail" />
 
                 <form @submit.prevent="submit" class="space-y-6">
                     <div class="grid gap-2">
-                        <Label for="name">Name</Label>
-                        <Input id="name" class="mt-1 block w-full" v-model="form.name" required autocomplete="name" placeholder="Full name" />
+                        <Label for="name">Pseudo</Label>
+                        <Input
+                            id="name"
+                            class="mt-1 block w-full"
+                            v-model="form.name"
+                            required
+                            autocomplete="username"
+                            minlength="3"
+                            maxlength="20"
+                            pattern="[A-Za-z0-9_\-]+"
+                            aria-describedby="name-help"
+                            placeholder="ex. julien_42"
+                        />
+                        <p id="name-help" class="text-xs text-muted-foreground">
+                            3 à 20 caractères : lettres sans accent, chiffres, - et _. Pas d'espace.
+                        </p>
                         <InputError class="mt-2" :message="form.errors.name" />
                     </div>
 

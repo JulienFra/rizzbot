@@ -161,7 +161,7 @@ Côté Laravel, configurer **TrustProxies** pour faire confiance au proxy. Sinon
 
 | Entité | Champs |
 |---|---|
-| **User** | `name`, `email`, `password`, `role` (user, admin), `tier_id`, `age_confirmed_at` |
+| **User** | `name` (**pseudo** : 3 à 20 caractères ASCII, lettres, chiffres, `-` et `_`, sans espace, unique sans tenir compte de la casse, noms réservés refusés), `email` (stocké en minuscules, unique), `password` (8 à 72 caractères, haché), `role` (user, admin), `tier_id`, `age_confirmed_at` |
 | **Tier** | `slug` (free, premium), `name`, `price_cents`, `daily_training_quota`, `daily_opener_quota` |
 | **AiCall** (journal, O4) | `user_id`, `feature` (training, opener), `model`, `prompt_tokens`, `completion_tokens`, `cost_usd` (decimal 10,6), `duration_ms`, `success` (bool), `error_type` (nullable : timeout, provider_down, credit_exhausted, invalid_response), `created_at` |
 | **Setting** | `key`, `value` (dont `ai_simulation`) |
@@ -174,6 +174,7 @@ Côté Laravel, configurer **TrustProxies** pour faire confiance au proxy. Sinon
 - Clés étrangères avec `cascadeOnDelete` depuis User : supprimer un compte supprime toutes ses données (O7).
 - `Scenario` : `restrictOnDelete` s'il a des tentatives. On le désactive avec `is_active` au lieu de le supprimer.
 - Toutes les entrées passent par des **FormRequest** : longueurs maximales, enums, âge ≥ 18.
+- La validation se fait **côté serveur** : retirer `required`, `type="email"` ou `maxlength` dans le navigateur ne change rien. Les attributs HTML ne sont qu'un confort. Les règles du pseudo s'appliquent à l'inscription **et** à la modification du profil, et un index unique sur `lower(name)` les garantit en base.
 
 ### 4.4 Seeders (données de démo)
 

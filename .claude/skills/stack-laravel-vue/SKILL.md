@@ -70,6 +70,8 @@ Avant de dire « fini », lance-les dans cet ordre et montre les sorties réelle
 - **Une variable vaut « # commentaire… » dans le conteneur** : Docker Compose (`env_file`) prend un commentaire de fin de ligne comme valeur quand la valeur est vide. Jamais de commentaire après une valeur dans `.env` / `.env.example` : le mettre sur la ligne du dessus.
 - **`./vendor/bin/phpunit` refuse de tourner** (« Please run ./vendor/bin/pest ») dès qu'un test est écrit en syntaxe Pest. Toujours lancer Pest, en local comme en CI.
 - **Un test passe sous Windows mais échoue en CI (« Inertia page component file [...] does not exist »)** : Windows ignore la casse, Linux non ; Inertia cherchait `js/Pages` alors que le starter kit range les pages dans `js/pages`. `config/inertia.php` pointe maintenant sur `js/pages`. Pour reproduire un échec de CI lié à la casse, lancer les tests dans un conteneur Linux, sur une **copie** du projet (un dossier monté depuis Windows ignore aussi la casse).
+- **Erreur 500 « Array to string conversion » quand on envoie `champ[]=x`** : une règle closure s'exécute même si `string` a échoué. Commencer les règles par `bail` et vérifier `is_string($value)` dans les closures. Tester avec un tableau dans les datasets.
+- **Messages d'erreur affichés comme `validation.required`** : `APP_LOCALE=fr` sans fichier de traduction ni repli. Les messages sont dans `lang/fr/` et `APP_FALLBACK_LOCALE=en` (jamais `fr`).
 
 ## Quel fichier lire, et quand
 
