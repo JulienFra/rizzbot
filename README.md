@@ -1,0 +1,47 @@
+# RizzBot
+
+Coach de séduction par message : un entraînement quotidien noté par l'IA (« Rizz du jour ») et un générateur de premiers messages (« Opener »). Projet 2, Projet d'intégration de développement (5IDEV).
+
+- **Binôme** : Julien (`JulienFra`) et Florentin (`Florentin28`)
+- **Production** : https://rizzbot.82-25-58-90.sslip.io
+- **Référence** : [`docs/CAHIER_DES_CHARGES.md`](docs/CAHIER_DES_CHARGES.md) · décisions : [`docs/decisions/`](docs/decisions/)
+
+## Stack
+
+Laravel 12 (PHP 8.4) · Vue 3 + Inertia + TypeScript + Tailwind (starter kit Vue officiel) · PostgreSQL 17 · OpenRouter · Pest · Docker Compose sur VPS.
+
+## Installation locale
+
+Prérequis : PHP 8.4 avec `pdo_pgsql`, Composer, Node 22+ et PostgreSQL 17 (local ou Docker).
+
+```bash
+composer install
+npm ci
+cp .env.example .env          # renseigner DB_PASSWORD ; garder AI_DRIVER=fake
+php artisan key:generate
+php artisan migrate --seed
+composer run dev              # http://localhost:8000
+```
+
+## Vérifications (à lancer avant chaque PR)
+
+```bash
+./vendor/bin/pint --test
+npm run lint
+npm run build
+php artisan test              # Windows : php -d extension=pdo_sqlite vendor/bin/pest
+```
+
+Les tests utilisent toujours `AI_DRIVER=fake` : aucun appel à OpenRouter.
+
+## Comptes de démo
+
+À venir avec les seeders (ticket JU-003) : `admin@rizzbot.test`, `free@rizzbot.test`, `premium@rizzbot.test`.
+
+## Déploiement
+
+GitHub Flow : une branche `feature/<nom>` par fonctionnalité, une PR relue par l'autre membre, puis un merge sur `main`, qui déploie automatiquement sur le VPS (`deploy.yml`, à venir). Le `.env` de production n'existe que sur le VPS.
+
+## Travailler avec un agent
+
+Le dépôt suit le kit « programmer en groupe avec des agents » : `AGENTS.md` (règles lues à chaque session), `.agents/skills/` (copiés dans `.claude/skills/`), `consignes/` et `docs/<prénom>/` (état, tickets, journal de chaque membre).
