@@ -217,7 +217,8 @@ Voir §4. Les migrations, les contraintes, les FormRequest et les seeders sont o
 
 ### O3 — Comptes, rôles et responsive
 
-- L'authentification utilise le starter kit (inscription, connexion, mot de passe oublié).
+- L'authentification utilise le starter kit (inscription, connexion, changement de mot de passe dans « Mon compte »).
+- **Pas de « mot de passe oublié » par e-mail** (décision D-004) : l'application n'envoie aucun e-mail. Les routes de réinitialisation renvoient 404 et le lien est masqué tant que `MAIL_MAILER=log` en production (`config/auth.php`). Un utilisateur qui a perdu son mot de passe contacte l'administrateur, à l'adresse des mentions légales.
 - **À l'inscription**, l'utilisateur coche « J'ai 18 ans ou plus » (champ obligatoire) puis passe par un **onboarding obligatoire** qui crée son DatingProfile. Tant que ce profil n'existe pas, le middleware `EnsureProfileCompleted` redirige vers l'onboarding.
 - Un middleware `admin` protège les routes `/admin/*`.
 - Des Policies protègent `MatchProfile`, `Opener` et `TrainingAttempt` : l'accès aux données d'un autre utilisateur renvoie une **404**.

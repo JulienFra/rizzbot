@@ -15,7 +15,6 @@ RizzBot est en production sur https://rizzbot.82-25-58-90.sslip.io (starter kit,
 | JU-007 | F2 Mon évolution | ouvert |
 | JU-008 | Landing et tarifs | ouvert |
 | JU-009 | /legal, AiBadge, suppression de compte | ouvert |
-| JU-010 | Vrai mailer (réactiver « mot de passe oublié ») | ouvert |
 
 ## Prochaine action
 
