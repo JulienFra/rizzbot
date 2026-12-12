@@ -7,6 +7,20 @@ Route::get('/', function () {
     return Inertia::render('Welcome');
 })->name('home');
 
+// Legal page (O7): public, linked from every page. Data in config/legal.php.
+Route::get('legal', function () {
+    return Inertia::render('Legal', [
+        'legal' => [
+            'editors' => config('legal.editors'),
+            'contactEmail' => config('legal.contact_email'),
+            'school' => config('legal.school'),
+            'host' => config('legal.host'),
+            'lastUpdate' => config('legal.last_update'),
+            'aiModel' => config('ai.model'),
+        ],
+    ]);
+})->name('legal');
+
 Route::get('dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
