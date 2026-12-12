@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\Role;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -22,6 +25,16 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'age_confirmed_at',
+    ];
+
+    /**
+     * role and tier_id are never mass assignable: only the admin changes them.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'role' => 'user',
     ];
 
     /**
@@ -44,6 +57,51 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => Role::class,
+            'age_confirmed_at' => 'datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // New accounts start on the free tier.
+        static::creating(function (User $user) {
+            $user->tier_id ??= Tier::free()?->id;
+        });
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === Role::Admin;
+    }
+
+    /** @return BelongsTo<Tier, $this> */
+    public function tier(): BelongsTo
+    {
+        return $this->belongsTo(Tier::class);
+    }
+
+    /** @return HasOne<DatingProfile, $this> */
+    public function datingProfile(): HasOne
+    {
+        return $this->hasOne(DatingProfile::class);
+    }
+
+    /** @return HasMany<TrainingAttempt, $this> */
+    public function trainingAttempts(): HasMany
+    {
+        return $this->hasMany(TrainingAttempt::class);
+    }
+
+    /** @return HasMany<MatchProfile, $this> */
+    public function matchProfiles(): HasMany
+    {
+        return $this->hasMany(MatchProfile::class);
+    }
+
+    /** @return HasMany<AiCall, $this> */
+    public function aiCalls(): HasMany
+    {
+        return $this->hasMany(AiCall::class);
     }
 }

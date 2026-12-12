@@ -35,6 +35,9 @@ docker compose run --rm --no-deps app php artisan key:generate --show
 #    -> copier la valeur "base64:..." dans APP_KEY= du .env
 docker compose up -d
 docker compose exec -T app php artisan migrate --force
+docker compose exec -T app php artisan db:seed --class=ReferenceDataSeeder --force
+#    comptes de démo (seulement avec DEMO_PASSWORD dans le .env) :
+#    docker compose exec -T app php artisan db:seed --class=DemoSeeder --force
 docker compose exec -T app php artisan optimize
 
 # 5. Vérifier en local sur le VPS
@@ -79,6 +82,7 @@ Automatiques avec `.github/workflows/deploy.yml` (Florentin) à chaque push sur 
 cd /opt/rizzbot && git pull origin main
 docker compose up -d --build
 docker compose exec -T app php artisan migrate --force
+docker compose exec -T app php artisan db:seed --class=ReferenceDataSeeder --force
 docker compose exec -T app php artisan optimize
 ```
 
