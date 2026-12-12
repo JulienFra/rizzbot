@@ -36,7 +36,17 @@ Les tests utilisent toujours `AI_DRIVER=fake` : aucun appel à OpenRouter.
 
 ## Comptes de démo
 
-À venir avec les seeders (ticket JU-003) : `admin@rizzbot.test`, `free@rizzbot.test`, `premium@rizzbot.test`.
+Créés par `php artisan migrate --seed` (`DemoSeeder`) :
+
+| Compte | Rôle et palier | Particularité |
+| --- | --- | --- |
+| `admin@rizzbot.test` | admin, Premium | accès à `/admin` |
+| `free@rizzbot.test` | utilisateur, Free | 6 jours d'entraînement, cherche des hommes |
+| `premium@rizzbot.test` | utilisateur, Premium | 30 jours d'entraînement (courbe d'évolution), cherche des femmes |
+
+- **En local**, le mot de passe est `password` (si `DEMO_PASSWORD` est vide).
+- **En production**, le mot de passe est celui de `DEMO_PASSWORD` dans le `.env` du VPS. Il n'est pas écrit dans le dépôt, qui est public : il est communiqué au professeur pour la revue. Sans `DEMO_PASSWORD`, le seeder refuse de créer les comptes.
+- Les données de référence (2 paliers, 5 compétences, 20 scénarios) viennent de `ReferenceDataSeeder`, qu'on peut relancer sans risque.
 
 ## Lancer avec Docker (comme en production)
 

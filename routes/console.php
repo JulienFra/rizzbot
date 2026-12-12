@@ -1,8 +1,7 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote')->hourly();
+// Deletes expired match profiles (30 days, with their openers) and AI call logs
+// older than 12 months. Run by the "scheduler" container (schedule:work).
+Schedule::command('model:prune')->dailyAt('03:00');

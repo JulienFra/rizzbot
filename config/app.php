@@ -16,6 +16,13 @@ return [
     'name' => env('APP_NAME', 'Laravel'),
 
     /*
+    | Password of the demo accounts created by DemoSeeder. Empty in production:
+    | the demo accounts are not created. Read here (not with env() in the seeder)
+    | so that it still works once the configuration is cached.
+    */
+    'demo_password' => env('DEMO_PASSWORD'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
