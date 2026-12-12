@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LegalFooter from '@/components/LegalFooter.vue';
 import { Head, Link } from '@inertiajs/vue3';
 </script>
 
@@ -780,5 +781,6 @@ import { Head, Link } from '@inertiajs/vue3';
             </main>
         </div>
         <div class="h-14.5 hidden lg:block"></div>
+        <LegalFooter />
     </div>
 </template>

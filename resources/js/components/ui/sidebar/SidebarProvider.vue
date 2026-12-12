@@ -3,14 +3,7 @@ import { cn } from '@/lib/utils';
 import { useEventListener, useMediaQuery, useVModel } from '@vueuse/core';
 import { TooltipProvider } from 'radix-vue';
 import { computed, ref, type HTMLAttributes, type Ref } from 'vue';
-import {
-    SIDEBAR_COOKIE_MAX_AGE,
-    SIDEBAR_COOKIE_NAME,
-    SIDEBAR_KEYBOARD_SHORTCUT,
-    SIDEBAR_WIDTH,
-    SIDEBAR_WIDTH_ICON,
-    provideSidebarContext,
-} from './utils';
+import { SIDEBAR_KEYBOARD_SHORTCUT, SIDEBAR_WIDTH, SIDEBAR_WIDTH_ICON, provideSidebarContext } from './utils';
 
 const props = withDefaults(
     defineProps<{
@@ -37,10 +30,9 @@ const open = useVModel(props, 'open', emits, {
 }) as Ref<boolean>;
 
 function setOpen(value: boolean) {
+    // The state is kept in localStorage by AppShell.vue. The starter kit also wrote a
+    // "sidebar:state" cookie that the server never read: removed (fiche légale, question 2).
     open.value = value; // emits('update:open', value)
-
-    // This sets the cookie to keep the sidebar state.
-    document.cookie = `${SIDEBAR_COOKIE_NAME}=${open.value}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
 }
 
 function setOpenMobile(value: boolean) {

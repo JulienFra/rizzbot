@@ -1,4 +1,4 @@
-# État de Julien, mis à jour le 2026-12-06
+# État de Julien, mis à jour le 2026-12-12
 
 ## Où j'en suis
 
@@ -14,10 +14,11 @@ RizzBot est en production sur https://rizzbot.82-25-58-90.sslip.io (starter kit,
 | JU-006 | F1 Rizz du jour | ouvert |
 | JU-007 | F2 Mon évolution | ouvert |
 | JU-008 | Landing et tarifs | ouvert |
-| JU-009 | /legal, AiBadge, suppression de compte | ouvert |
+| JU-009 | /legal, AiBadge, suppression de compte | en cours (`feature/legal`) |
 
 ## Prochaine action
 
-1. Fusionner la PR #3 (fix `.env.example`).
-2. Se mettre d'accord avec Florentin sur les modèles `AiCall`/`Setting` et l'interface d'`AiClient` (JU-003 et JU-006 en dépendent).
-3. Démarrer JU-003 sur `feature/domaine` (§4 du cahier des charges).
+1. Fusionner la PR `feature/legal`, déployer, renseigner `LEGAL_CONTACT_EMAIL` sur le VPS (issue #7).
+2. Déposer dans Teams avant le mardi 15/12 à 18 h : le lien GitHub de `docs/fiche-legale.md` et https://rizzbot.82-25-58-90.sslip.io/legal.
+3. Se mettre d'accord avec Florentin sur `AiCall`/`Setting`/`AiClient` ; lui signaler les issues légales #9, #10, #11, #15.
+4. Démarrer JU-003 sur `feature/domaine` (§4 du cahier des charges).

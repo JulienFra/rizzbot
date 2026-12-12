@@ -1,10 +1,10 @@
 ---
 id: JU-009
 titre: Page /legal, AiBadge et suppression de compte
-statut: ouvert
+statut: en cours
 branche: feature/legal
 créé: 2026-12-06
-mis-à-jour: 2026-12-06
+mis-à-jour: 2026-12-12
 ---
 ## Contexte
 
@@ -12,11 +12,14 @@ O7. À compléter après l'activité du 8 décembre (RGPD, cookies, AI Act art. 
 
 ## Critères d'acceptation
 
-- [ ] `/legal` avec 3 onglets, accessible depuis le pied de page et le menu
-- [ ] Politique de confidentialité : données, finalités, destinataires, durées (30 jours pour les matchs), transfert hors UE, droits
+- [x] `/legal` avec 3 onglets, accessible depuis le pied de page de toutes les pages
+- [x] Politique de confidentialité : données, finalités, destinataires, durées (30 jours pour les matchs), transfert hors UE, droits
+- [x] Fiche légale `docs/fiche-legale.md` (devoir semaine 6, à remettre le 15/12 à 18 h)
+- [ ] E-mail de contact publié (issue #7)
 - [ ] Composant `<AiBadge />` présent sur chaque sortie IA
-- [ ] Suppression de compte avec mot de passe, réelle et en cascade (test)
+- [ ] Suppression de compte avec mot de passe, réelle et en cascade (test) : sessions faites, futures tables dans l'issue #12
 
 ## Journal du ticket
 
 - 2026-12-06 : créé.
+- 2026-12-12 : devoir « Le droit de votre produit ». Page /legal, fiche légale, cookie `sidebar:state` retiré, sessions en cascade, rotation des logs Docker, `DeleteUser` en français. Issues #7 à #16. AiBadge reste à faire avec F1 (#8).

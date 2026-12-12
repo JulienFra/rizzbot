@@ -1,10 +1,20 @@
 name: rizzbot
 
+# Container logs (nginx access logs hold visitors' IP addresses) are rotated:
+# 3 files of 10 MB per service at most, the oldest is overwritten.
+# Without this, Docker keeps them forever (fiche légale, question 3).
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 x-app: &app
   image: rizzbot-app:latest
   env_file: .env
   restart: unless-stopped
   networks: [internal]
+  logging: *logging
 
 services:
   app:
@@ -34,6 +44,7 @@ services:
       target: web
     image: rizzbot-web:latest
     restart: unless-stopped
+    logging: *logging
     depends_on: [app]
     # Loopback only: the host nginx is the only public entry point.
     ports:
@@ -43,6 +54,7 @@ services:
   db:
     image: postgres:17-alpine
     restart: unless-stopped
+    logging: *logging
     environment:
       POSTGRES_DB: ${DB_DATABASE:-rizzbot}
       POSTGRES_USER: ${DB_USERNAME:-rizzbot}
