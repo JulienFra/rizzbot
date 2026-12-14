@@ -55,7 +55,6 @@ export const processings: Processing[] = [
         basis: 'Intérêt légitime (t’aider à écrire, avec un minimum de données)',
         duration: '30 jours, puis suppression automatique avec les accroches',
         recipients: "L'hébergeur ; OpenRouter et le fournisseur du modèle",
-        upcoming: true,
     },
     {
         why: 'Maîtriser les coûts de l’IA et appliquer les quotas',
@@ -99,5 +98,11 @@ export const storedItems: StoredItem[] = [
         kind: 'Stockage local',
         purpose: 'Garder le message en cours de l’administrateur sur la page de test de l’IA',
         duration: 'Jusqu’à ce que le champ soit vidé',
+    },
+    {
+        name: 'rizzbot.opener.draft',
+        kind: 'Stockage local',
+        purpose: 'Garder ta saisie sur la page « Opener » si l’envoi échoue',
+        duration: 'Jusqu’à un envoi réussi',
     },
 ];
