@@ -33,6 +33,7 @@ class OpenerController extends Controller
             ]),
             'platforms' => array_map(fn (Platform $p) => ['value' => $p->value, 'label' => $p->label()], Platform::cases()),
             'remaining' => $quota->remaining($request->user(), AiFeature::Opener),
+            'demo' => config('ai.driver') === 'fake',
         ]);
     }
 
@@ -60,6 +61,7 @@ class OpenerController extends Controller
                 'angle' => $o->angle,
                 'status' => $o->status->value,
             ]),
+            'demo' => config('ai.driver') === 'fake',
             'statuses' => array_map(fn (OpenerStatus $s) => ['value' => $s->value, 'label' => $s->label()], OpenerStatus::cases()),
         ]);
     }

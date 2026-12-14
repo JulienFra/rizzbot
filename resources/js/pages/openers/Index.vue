@@ -12,6 +12,7 @@ const props = defineProps<{
     matches: { id: number; nickname: string; platform: string; openers: number; expires: string }[];
     platforms: { value: string; label: string }[];
     remaining: number;
+    demo: boolean;
 }>();
 
 const DRAFT = 'rizzbot.opener.draft';
@@ -71,6 +72,13 @@ const field = 'w-full rounded-md border border-input bg-background px-3 py-2 tex
 
     <AppLayout :breadcrumbs="[{ title: 'Opener', href: '/openers' }]">
         <div class="flex max-w-2xl flex-col gap-4 p-4">
+            <p class="text-sm">
+                Tu ne sais pas quoi écrire à un match ? Recopie son profil : RizzBot te propose 3 premiers messages. Tu en copies un, tu l'envoies
+                toi-même dans ton application, puis tu notes ici si on t'a répondu.
+            </p>
+            <p v-if="demo" class="rounded-md border border-dashed px-3 py-2 text-sm">
+                Mode démonstration : aucune IA n'est branchée, les trois accroches sont toujours les mêmes et ne tiennent pas compte du profil.
+            </p>
             <div class="flex items-center justify-between gap-2">
                 <p class="text-sm text-muted-foreground">Il te reste {{ remaining }} génération(s) aujourd'hui.</p>
                 <Link :href="route('openers.stats')" class="text-sm underline underline-offset-4">Mes statistiques</Link>

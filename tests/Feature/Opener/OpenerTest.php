@@ -152,3 +152,12 @@ it('names the fields in French in its errors', function () {
 
     expect(session('errors')->first('nickname'))->toContain('prénom ou pseudo');
 });
+
+it('says on the screen when no real model is behind the answers', function () {
+    $this->actingAs(User::factory()->create());
+
+    $this->get('/openers')->assertInertia(fn ($page) => $page->where('demo', true));
+
+    config(['ai.driver' => 'openrouter']);
+    $this->get('/openers')->assertInertia(fn ($page) => $page->where('demo', false));
+});

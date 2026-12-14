@@ -10,6 +10,7 @@ const props = defineProps<{
     match: { id: number; nickname: string; platform: string };
     openers: { id: number; message: string; tone: string; angle: string; status: string }[];
     statuses: { value: string; label: string }[];
+    demo: boolean;
 }>();
 
 const copied = ref<number | null>(null);
@@ -41,6 +42,10 @@ function remove() {
     >
         <div class="flex max-w-2xl flex-col gap-4 p-4">
             <h1 class="text-lg font-semibold">{{ match.nickname }} · {{ match.platform }}</h1>
+            <p v-if="demo" class="rounded-md border border-dashed px-3 py-2 text-sm">
+                Mode démonstration : aucune IA n'est branchée, les trois accroches sont toujours les mêmes et ne tiennent pas compte du profil.
+            </p>
+            <p class="text-sm text-muted-foreground">Copie un message et envoie-le toi-même. RizzBot n’envoie rien à ta place.</p>
 
             <Card v-for="opener in openers" :key="opener.id">
                 <CardContent class="flex flex-col items-start gap-3 pt-6">
@@ -50,10 +55,11 @@ function remove() {
                         <AiBadge />
                     </div>
                     <p>{{ opener.message }}</p>
+                    <Button type="button" variant="outline" size="sm" @click="copy(opener.id, opener.message)">
+                        {{ copied === opener.id ? 'Copié' : 'Copier' }}
+                    </Button>
+                    <p class="text-xs text-muted-foreground">Une fois envoyé, note ce qui s'est passé :</p>
                     <div class="flex flex-wrap items-center gap-2">
-                        <Button type="button" variant="outline" size="sm" @click="copy(opener.id, opener.message)">
-                            {{ copied === opener.id ? 'Copié' : 'Copier' }}
-                        </Button>
                         <Button
                             v-for="status in statuses"
                             :key="status.value"
