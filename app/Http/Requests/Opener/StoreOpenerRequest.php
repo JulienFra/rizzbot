@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Http\Requests\Opener;
+
+use App\Enums\Platform;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class StoreOpenerRequest extends FormRequest
+{
+    /** E-mail addresses and phone numbers: a match profile must not hold contact details. */
+    private const NO_CONTACT = 'not_regex:/[^\s@]+@[^\s@]+\.[a-z]{2,}|(\+|0)[\d\s.\/-]{8,}\d/i';
+
+    public function authorize(): bool
+    {
+        return $this->user() !== null;
+    }
+
+    /** @return array<string, list<mixed>> */
+    public function rules(): array
+    {
+        return [
+            // One word only, so that a full name cannot be typed (§5, F3).
+            'nickname' => ['bail', 'required', 'string', 'max:40', 'regex:/^[\p{L}\p{M}\p{N}_’\'-]+$/u'],
+            'platform' => ['bail', 'required', 'string', Rule::in(Platform::values())],
+            'bio' => ['bail', 'nullable', 'required_without_all:interests,prompts', 'string', 'max:1000', self::NO_CONTACT],
+            'interests' => ['nullable', 'array', 'max:10'],
+            'interests.*' => ['bail', 'required', 'string', 'max:30'],
+            'prompts' => ['bail', 'nullable', 'string', 'max:1000', self::NO_CONTACT],
+        ];
+    }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        return [
+            'nickname.regex' => 'Un prénom ou un pseudo en un seul mot, jamais un nom complet.',
+            'bio.required_without_all' => 'Donne au moins une bio, un centre d’intérêt ou une réponse du profil.',
+            'bio.not_regex' => 'Retire les coordonnées (e-mail, téléphone) avant d’envoyer.',
+            'prompts.not_regex' => 'Retire les coordonnées (e-mail, téléphone) avant d’envoyer.',
+        ];
+    }
+}
