@@ -5,13 +5,11 @@ use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('the legal page is public', function () {
-    config(['legal.contact_email' => 'contact@example.test']);
-
     $this->get('/legal')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Legal')
-            ->where('legal.contactEmail', 'contact@example.test')
+            ->where('legal.contactEmails', ['julien.francis@ifosup.wavre.be', 'florentin.muraille@ifosup.wavre.be'])
             ->has('legal.editors')
             ->has('legal.host'));
 });
@@ -58,4 +56,12 @@ test('logging in without remember me sets no remember cookie', function () {
 
     $names = collect($response->headers->getCookies())->map->getName();
     expect($names->contains(fn ($n) => str_starts_with($n, 'remember_web_')))->toBeFalse();
+});
+
+test('LEGAL_CONTACT_EMAIL can list several addresses', function () {
+    putenv('LEGAL_CONTACT_EMAIL=a@example.test, b@example.test');
+    $config = require config_path('legal.php');
+    putenv('LEGAL_CONTACT_EMAIL');
+
+    expect($config['contact_emails'])->toBe(['a@example.test', 'b@example.test']);
 });
