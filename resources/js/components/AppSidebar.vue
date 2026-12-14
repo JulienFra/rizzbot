@@ -3,9 +3,12 @@ import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
-import { type NavItem } from '@/types';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-vue-next';
+import { type NavItem, type SharedData } from '@/types';
+import { usePage } from '@inertiajs/vue3';
+import { BookOpen, ChartColumn, Folder, LayoutGrid, Settings2 } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
+
+const isAdmin = usePage<SharedData>().props.auth.user.role === 'admin';
 
 const mainNavItems: NavItem[] = [
     {
@@ -13,6 +16,12 @@ const mainNavItems: NavItem[] = [
         url: '/dashboard',
         icon: LayoutGrid,
     },
+    ...(isAdmin
+        ? [
+              { title: 'Coûts IA', url: '/admin/costs', icon: ChartColumn },
+              { title: 'Réglages IA', url: '/admin/settings', icon: Settings2 },
+          ]
+        : []),
 ];
 
 const footerNavItems: NavItem[] = [
