@@ -59,9 +59,13 @@ test('logging in without remember me sets no remember cookie', function () {
 });
 
 test('LEGAL_CONTACT_EMAIL can list several addresses', function () {
-    putenv('LEGAL_CONTACT_EMAIL=a@example.test, b@example.test');
-    $config = require config_path('legal.php');
-    putenv('LEGAL_CONTACT_EMAIL');
+    // env() reads $_ENV / $_SERVER (putenv() alone is not seen on Linux).
+    $_ENV['LEGAL_CONTACT_EMAIL'] = $_SERVER['LEGAL_CONTACT_EMAIL'] = 'a@example.test, b@example.test';
+    try {
+        $config = require config_path('legal.php');
+    } finally {
+        unset($_ENV['LEGAL_CONTACT_EMAIL'], $_SERVER['LEGAL_CONTACT_EMAIL']);
+    }
 
     expect($config['contact_emails'])->toBe(['a@example.test', 'b@example.test']);
 });
