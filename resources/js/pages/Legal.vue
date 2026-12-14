@@ -7,7 +7,7 @@ import { onMounted, ref } from 'vue';
 const props = defineProps<{
     legal: {
         editors: string;
-        contactEmail: string | null;
+        contactEmails: string[];
         school: string;
         host: string;
         lastUpdate: string;
@@ -34,7 +34,7 @@ function select(id: TabId) {
     history.replaceState(null, '', `#${id}`);
 }
 
-const contact = props.legal.contactEmail ?? 'adresse de contact à venir';
+const contactEmails = props.legal.contactEmails;
 </script>
 
 <template>
@@ -71,7 +71,13 @@ const contact = props.legal.contactEmail ?? 'adresse de contact à venir';
             <p>RizzBot est un {{ legal.school }}. Ce n'est pas une entreprise : le site ne vend rien et aucun paiement n'est possible.</p>
             <ul class="list-disc space-y-1 pl-5">
                 <li>Éditeurs : {{ legal.editors }}</li>
-                <li>Contact : {{ contact }}</li>
+                <li>
+                    Contact :
+                    <template v-for="(email, i) in contactEmails" :key="email">
+                        <template v-if="i > 0"> ou </template>
+                        <a :href="`mailto:${email}`" class="underline">{{ email }}</a>
+                    </template>
+                </li>
                 <li>Hébergeur : {{ legal.host }}</li>
             </ul>
             <p>
@@ -90,7 +96,7 @@ const contact = props.legal.contactEmail ?? 'adresse de contact à venir';
             class="space-y-4"
         >
             <h2 class="text-lg font-semibold">Qui est responsable de tes données ?</h2>
-            <p>Les éditeurs ci-dessus ({{ legal.editors }}). Pour toute question ou demande : {{ contact }}.</p>
+            <p>Les éditeurs ci-dessus ({{ legal.editors }}). Pour toute question ou demande : {{ contactEmails.join(' ou ') }}.</p>
 
             <h2 class="text-lg font-semibold">Ce qu'on fait de tes données</h2>
             <p class="text-xs text-muted-foreground">Les lignes marquées « bientôt » concernent des fonctions qui ne sont pas encore en ligne.</p>
@@ -144,7 +150,10 @@ const contact = props.legal.contactEmail ?? 'adresse de contact à venir';
                     Supprimer ton compte et toutes tes données : bouton « Supprimer mon compte » dans « Mon profil ». La suppression est immédiate et
                     définitive.
                 </li>
-                <li>Obtenir une copie de tes données, t'opposer à un traitement : écris à {{ contact }}. Nous répondons dans le mois.</li>
+                <li>
+                    Obtenir une copie de tes données, t'opposer à un traitement : écris à {{ contactEmails.join(' ou ') }}. Nous répondons dans le
+                    mois.
+                </li>
                 <li>
                     Te plaindre : Autorité de protection des données (APD), rue de la Presse 35, 1000 Bruxelles,
                     <a href="https://www.autoriteprotectiondonnees.be" class="underline" rel="noopener noreferrer">autoriteprotectiondonnees.be</a>.
