@@ -5,7 +5,7 @@ import NavUser from '@/components/NavUser.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem, type SharedData } from '@/types';
 import { usePage } from '@inertiajs/vue3';
-import { BookOpen, ChartColumn, Folder, LayoutGrid, Settings2 } from 'lucide-vue-next';
+import { BookOpen, ChartColumn, Folder, LayoutGrid, MessageCircleHeart, Settings2 } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
 
 const isAdmin = usePage<SharedData>().props.auth.user.role === 'admin';
@@ -16,6 +16,7 @@ const mainNavItems: NavItem[] = [
         url: '/dashboard',
         icon: LayoutGrid,
     },
+    { title: 'Opener', url: '/openers', icon: MessageCircleHeart },
     ...(isAdmin
         ? [
               { title: 'Coûts IA', url: '/admin/costs', icon: ChartColumn },
