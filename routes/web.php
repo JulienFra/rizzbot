@@ -12,7 +12,7 @@ Route::get('legal', function () {
     return Inertia::render('Legal', [
         'legal' => [
             'editors' => config('legal.editors'),
-            'contactEmail' => config('legal.contact_email'),
+            'contactEmails' => config('legal.contact_emails'),
             'school' => config('legal.school'),
             'host' => config('legal.host'),
             'lastUpdate' => config('legal.last_update'),
