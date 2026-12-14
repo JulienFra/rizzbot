@@ -24,8 +24,8 @@ class FakeAiProvider implements AiProvider
                 'refused' => false,
                 'refusal_reason' => null,
                 'openers' => [
-                    ['message' => 'Ta photo de rando pose une question : sommet ou pique-nique ?', 'tone' => 'drôle', 'angle' => 'Randonnée'],
-                    ['message' => 'Quel est le dernier endroit qui t’a vraiment surpris ?', 'tone' => 'curieux', 'angle' => 'Voyages'],
+                    ['message' => 'Ta photo de rando pose une question : sommet ou pique-nique ?', 'tone' => 'funny', 'angle' => 'Randonnée'],
+                    ['message' => 'Quel est le dernier endroit qui t’a vraiment surpris ?', 'tone' => 'curious', 'angle' => 'Voyages'],
                     ['message' => 'On a le brunch en commun. Ton adresse préférée ?', 'tone' => 'direct', 'angle' => 'Brunch'],
                 ],
             ],
