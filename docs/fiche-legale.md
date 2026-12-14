@@ -3,7 +3,7 @@
 Devoir de la semaine 6 (« Le droit de votre produit »), groupe Julien et Florentin. Ce n'est pas un avis juridique.
 
 - Page légale en production : <https://rizzbot.82-25-58-90.sslip.io/legal> (onglets `#confidentialite` et `#ia`).
-- Lien vers cette page : pied de page de **toutes** les pages, posé dans les mises en page [`AuthSimpleLayout.vue:31`](../resources/js/layouts/auth/AuthSimpleLayout.vue#L31), [`AppSidebarLayout.vue:24`](../resources/js/layouts/app/AppSidebarLayout.vue#L24), [`AppHeaderLayout.vue:22`](../resources/js/layouts/app/AppHeaderLayout.vue#L22) et sur [`Welcome.vue:784`](../resources/js/pages/Welcome.vue#L784).
+- Lien vers cette page : pied de page de **toutes** les pages, posé dans les mises en page [`AuthSimpleLayout.vue:31`](../resources/js/layouts/auth/AuthSimpleLayout.vue#L31), [`AppSidebarLayout.vue:26`](../resources/js/layouts/app/AppSidebarLayout.vue#L26), [`AppHeaderLayout.vue:22`](../resources/js/layouts/app/AppHeaderLayout.vue#L22) et sur [`Welcome.vue:784`](../resources/js/pages/Welcome.vue#L784).
 - Relevé fait le 12 décembre 2026. Mis à jour le 14 décembre avec le socle IA et l'administration. Il couvre ce qui est en ligne **et** ce qui arrive (F1 Rizz du jour, F2 Mon évolution, F3 Opener, onboarding, pricing, admin, appels OpenRouter) : les lignes « à venir » ont chacune leur issue.
 
 ## Les cinq questions
@@ -64,7 +64,7 @@ D'abord ce qu'on retire :
 | Modifier pseudo et e-mail dans « Mon profil » | [`settings/Profile.vue:49`](../resources/js/pages/settings/Profile.vue#L49), [`ProfileUpdateRequest.php`](../app/Http/Requests/Settings/ProfileUpdateRequest.php) |
 | Bouton « Supprimer mon compte », immédiat et définitif | [`DeleteUser.vue`](../resources/js/components/DeleteUser.vue), [`ProfileController.php:56`](../app/Http/Controllers/Settings/ProfileController.php#L56) ; tables futures : [#12](https://github.com/JulienFra/rizzbot/issues/12) |
 | Copie des données sur demande, réponse dans le mois | Par e-mail à l'adresse de contact ([`config/legal.php`](../config/legal.php)) ; bouton : [#16](https://github.com/JulienFra/rizzbot/issues/16) |
-| HTTPS, mots de passe hachés, base inaccessible d'Internet | Certbot sur le VPS, HSTS [`docker/nginx/default.conf:17`](../docker/nginx/default.conf#L17) ; [`User.php:46`](../app/Models/User.php#L46) ; `db` sans port publié dans [`docker-compose.yml`](../docker-compose.yml) |
+| HTTPS, mots de passe hachés, base inaccessible d'Internet | Certbot sur le VPS, HSTS [`docker/nginx/default.conf:17`](../docker/nginx/default.conf#L17) ; [`User.php:59`](../app/Models/User.php#L59) ; `db` sans port publié dans [`docker-compose.yml`](../docker-compose.yml) |
 | Fournisseurs qui ne conservent pas les requêtes ; ni e-mail ni identifiant envoyés | [`OpenRouterProvider.php:73`](../app/Services/Ai/OpenRouterProvider.php#L73) (`data_collection: deny`, `zdr`) ; contenu envoyé par l'Opener : [`OpenerPrompt.php`](../app/Services/Opener/OpenerPrompt.php) |
 | Transfert USA encadré par les clauses contractuelles types | Politique d'OpenRouter (openrouter.ai/privacy) à relire au choix du modèle : [#11](https://github.com/JulienFra/rizzbot/issues/11) |
 | Profils de matchs supprimés après 30 jours | [`MatchProfile.php`](../app/Models/MatchProfile.php), [`console.php`](../routes/console.php), test [`PruningTest.php`](../tests/Feature/Domain/PruningTest.php) ; saisie : [`StoreOpenerRequest.php`](../app/Http/Requests/Opener/StoreOpenerRequest.php) |
