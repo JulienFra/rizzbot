@@ -13,7 +13,8 @@ class SkillFactory extends Factory
     public function definition(): array
     {
         return [
-            'slug' => fake()->unique()->slug(2),
+            // The column holds 30 characters: PostgreSQL rejects longer values, SQLite does not.
+            'slug' => fake()->unique()->bothify('skill-????####'),
             'name' => fake()->word(),
             'description' => fake()->sentence(),
             'weight' => 1,
