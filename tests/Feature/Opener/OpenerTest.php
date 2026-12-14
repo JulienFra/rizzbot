@@ -146,3 +146,9 @@ it('lets the owner follow and delete a match', function () {
     $this->delete("/openers/{$opener->match_profile_id}")->assertRedirect('/openers');
     expect(Opener::count())->toBe(0);
 });
+
+it('names the fields in French in its errors', function () {
+    $this->actingAs(User::factory()->create())->post('/openers', matchInput(['nickname' => '']));
+
+    expect(session('errors')->first('nickname'))->toContain('prénom ou pseudo');
+});

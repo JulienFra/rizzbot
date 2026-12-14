@@ -40,4 +40,17 @@ class StoreOpenerRequest extends FormRequest
             'prompts.not_regex' => 'Retire les coordonnées (e-mail, téléphone) avant d’envoyer.',
         ];
     }
+
+    /** @return array<string, string> */
+    public function attributes(): array
+    {
+        return [
+            'nickname' => 'prénom ou pseudo',
+            'platform' => 'application',
+            'bio' => 'bio',
+            'interests' => 'centres d’intérêt',
+            'interests.*' => 'centre d’intérêt',
+            'prompts' => 'réponses du profil',
+        ];
+    }
 }

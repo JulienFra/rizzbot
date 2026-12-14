@@ -25,4 +25,17 @@ class SaveScenarioRequest extends FormRequest
             'is_active' => ['required', 'boolean'],
         ];
     }
+
+    /** @return array<string, string> */
+    public function attributes(): array
+    {
+        return [
+            'title' => 'titre',
+            'context' => 'situation',
+            'difficulty' => 'difficulté',
+            'skill_focus_id' => 'compétence',
+            'match_gender' => 'interlocuteur',
+            'is_active' => 'actif',
+        ];
+    }
 }
