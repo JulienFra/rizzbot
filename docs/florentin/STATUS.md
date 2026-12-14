@@ -2,21 +2,30 @@
 
 ## Où j'en suis
 
-Le socle IA (`AiClient`, journal, quotas, budget, 4 erreurs), le tableau de bord des coûts, le simulateur de pannes et `deploy.yml` sont sur la branche `Florentin28`. Rien n'est fusionné ni déployé, et aucun vrai appel à OpenRouter n'a été fait.
+Sur la branche `Florentin28` (PR 19), rien n'est fusionné ni déployé :
+
+- socle IA (`AiClient`, journal, quotas, budget, 4 erreurs), coûts, simulateur de pannes, `deploy.yml` ;
+- page légale et fiche à jour ;
+- F3 Opener : saisie du match, 3 accroches, suivi des réponses, statistiques en SQL ;
+- admin : utilisateurs et paliers, scénarios.
+
+Vérifié avec le modèle fictif seulement : aucun vrai appel à OpenRouter n'a été fait.
 
 ## Tickets ouverts
 
 | Ticket | Sujet | Statut |
 | --- | --- | --- |
 | FL-001 | AiClient, admin coûts et pannes, déploiement | en revue |
+| FL-002 | F3 Opener, statistiques, admin utilisateurs et scénarios | en revue |
 
 ## Prochaine action
 
 1. Faire relire et fusionner `Florentin28` par Julien.
 2. Sur le VPS : `AI_DRIVER=openrouter`, `OPENROUTER_API_KEY`, `AI_MODEL` ; secrets GitHub `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (propriétaire du dépôt).
-3. F3 Opener et statistiques.
+3. Choisir le modèle et faire un premier appel réel en production.
 
 ## Pour Julien
 
 - F1 : appeler `AiClient::call($user, new AiRequest(...))`, mettre `throttle:ai` sur la route, afficher `errors.ai` et `<AiBadge />`.
-- J'ai créé `AiBadge.vue` et le middleware `admin` (prévus dans JU-009 et JU-005).
+- J'ai créé `AiBadge.vue`, le middleware `admin` et les Policies `MatchProfile` et `Opener` (prévus dans JU-005 et JU-009). Il reste la Policy `TrainingAttempt`.
+- L'Opener marche sans `DatingProfile` ; il l'utilise dès que ton onboarding le crée.
