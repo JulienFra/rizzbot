@@ -79,7 +79,9 @@ const send = () => testForm.post(route('admin.test'), { preserveScroll: true });
             <Card>
                 <CardHeader><CardTitle class="text-base">Tester le coach</CardTitle></CardHeader>
                 <CardContent class="flex flex-col gap-3">
-                    <p class="text-sm text-muted-foreground">Tu échanges avec une IA. Ne saisis aucune donnée personnelle.</p>
+                    <p class="text-sm text-muted-foreground">
+                        Vous parlez à une IA. Ses réponses peuvent contenir des erreurs. Ne saisis aucune donnée personnelle.
+                    </p>
                     <form class="flex flex-col gap-3" @submit.prevent="send">
                         <Label for="message">Message</Label>
                         <Input id="message" v-model="testForm.message" maxlength="200" />
