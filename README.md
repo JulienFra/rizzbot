@@ -32,7 +32,7 @@ npm run build
 php artisan test              # Windows : php -d extension=pdo_sqlite vendor/bin/pest
 ```
 
-Les tests utilisent toujours `AI_DRIVER=fake` : aucun appel à OpenRouter.
+Les tests utilisent toujours `AI_DRIVER=fake` : aucun appel à OpenRouter. Sur GitHub, ils tournent sur PostgreSQL 17, comme en production.
 
 ## Comptes de démo
 
@@ -48,6 +48,25 @@ Créés par `php artisan migrate --seed` (`DemoSeeder`) :
 - **En production**, le mot de passe est celui de `DEMO_PASSWORD` dans le `.env` du VPS. Il n'est pas écrit dans le dépôt, qui est public : il est communiqué au professeur pour la revue. Sans `DEMO_PASSWORD`, le seeder refuse de créer les comptes.
 - Les données de référence (2 paliers, 5 compétences, 20 scénarios) viennent de `ReferenceDataSeeder`, qu'on peut relancer sans risque.
 
+## L'IA
+
+Tous les appels passent par `App\Services\Ai\AiClient` (journal, quotas, budget, erreurs). En local, `AI_DRIVER=fake` suffit. En production, le `.env` du VPS contient `AI_DRIVER=openrouter`, `OPENROUTER_API_KEY` et `AI_MODEL`.
+
+| Page (admin) | Contenu |
+| --- | --- |
+| `/admin/costs` | coûts par jour et par utilisateur, coût moyen, crédit consommé, pricing |
+| `/admin/settings` | simulateur des 4 pannes et message de test |
+| `/admin/users` | changement de palier (pas de paiement réel) |
+| `/admin/scenarios` | scénarios d'entraînement |
+
+### Comparer des modèles
+
+```bash
+php artisan ai:eval fournisseur/modele-a fournisseur/modele-b
+```
+
+La commande passe les cas de [`resources/eval/openers.json`](resources/eval/openers.json) et écrit un rapport dans `storage/app/ai-eval/` (réussite, coût, latence, textes). Avec `AI_DRIVER=openrouter`, chaque modèle coûte au moins 5 appels sur le crédit du projet, dans la limite du budget journalier.
+
 ## Lancer avec Docker (comme en production)
 
 ```bash
@@ -61,7 +80,7 @@ docker compose exec -T app php artisan migrate --force
 
 Guide complet (première installation sur le VPS, nginx de l'hôte, Certbot, dépannage) : [`deploy/README.md`](deploy/README.md).
 
-GitHub Flow : une branche `feature/<nom>` par fonctionnalité, une PR relue par l'autre membre, puis un merge sur `main`, qui déploie automatiquement sur le VPS (`deploy.yml`, à venir). Le `.env` de production n'existe que sur le VPS.
+GitHub Flow : une branche `feature/<nom>` par fonctionnalité, une PR relue par l'autre membre, puis un merge sur `main`, qui déploie automatiquement sur le VPS (`deploy.yml`, si les secrets `VPS_HOST`, `VPS_USER` et `VPS_SSH_KEY` sont renseignés sur GitHub). Le `.env` de production n'existe que sur le VPS.
 
 ## Travailler avec un agent
 
