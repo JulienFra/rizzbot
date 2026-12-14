@@ -13,7 +13,7 @@ class FakeAiProvider implements AiProvider
 
     public function complete(AiRequest $request): AiResponse
     {
-        $data = match ($request->feature) {
+        $data = match ($request->schemaName === 'openers' ? AiFeature::Opener : $request->feature) {
             AiFeature::Training => [
                 'scores' => ['humour' => 7, 'originalite' => 6, 'personnalisation' => 5, 'confiance' => 8, 'respect' => 9],
                 'strengths' => ['Tu rebondis sur un détail du profil.'],
