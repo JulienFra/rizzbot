@@ -9,12 +9,14 @@ enum AiFeature: string
 {
     case Training = 'training';
     case Opener = 'opener';
+    case Diagnostic = 'diagnostic';
 
     public function label(): string
     {
         return match ($this) {
             self::Training => 'Rizz du jour',
             self::Opener => 'Opener',
+            self::Diagnostic => 'Test administrateur',
         };
     }
 
