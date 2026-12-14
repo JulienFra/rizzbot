@@ -11,7 +11,7 @@ Ce fichier est lu par l'agent de chaque membre du groupe, à chaque session. Gar
 | Prénom | Nom d'auteur git (`git config user.name`) | GitHub | Dossier | Travaille sur |
 | --- | --- | --- | --- | --- |
 | Julien | JulienFra | `JulienFra` | `docs/julien/` | Membre A (§11) : Docker et VPS, domaine et seeders, onboarding, Policies, F1 Rizz du jour, F2 Mon évolution, landing et pricing, `/legal`, suppression de compte, `AiBadge` |
-| Florentin | (à compléter par Florentin) | `Florentin28` | `docs/florentin/` | Membre B (§11) : CI/CD, `AiClient` et OpenRouter, `FakeAiProvider`, journal `AiCall`, F3 Opener et stats, `QuotaService`, admin (coûts, utilisateurs, scénarios, simulateur de pannes) |
+| Florentin | Florentin28 | `Florentin28` | `docs/florentin/` | Membre B (§11) : CI/CD, `AiClient` et OpenRouter, `FakeAiProvider`, journal `AiCall`, F3 Opener et stats, `QuotaService`, admin (coûts, utilisateurs, scénarios, simulateur de pannes) |
 
 Tu travailles pour **une seule personne** : celle dont le nom d'auteur git est celui de cette machine. Lance `git config user.name` et retrouve sa ligne. Si aucune ligne ne correspond, demande son prénom avant tout.
 
