@@ -63,7 +63,6 @@ export const processings: Processing[] = [
         basis: 'Intérêt légitime (maîtrise des coûts, protection contre les abus)',
         duration: "Jusqu'à la suppression de ton compte, et 12 mois au plus",
         recipients: "L'hébergeur",
-        upcoming: true,
     },
 ];
 
@@ -94,5 +93,11 @@ export const storedItems: StoredItem[] = [
         kind: 'Stockage local',
         purpose: 'Retenir si le menu est ouvert ou replié, seulement si tu le changes',
         duration: 'Jusqu’à ce que tu le changes',
+    },
+    {
+        name: 'rizzbot.admin.draft',
+        kind: 'Stockage local',
+        purpose: 'Garder le message en cours de l’administrateur sur la page de test de l’IA',
+        duration: 'Jusqu’à ce que le champ soit vidé',
     },
 ];
