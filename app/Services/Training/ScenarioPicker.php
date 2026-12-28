@@ -3,7 +3,6 @@
 namespace App\Services\Training;
 
 use App\Enums\LookingFor;
-use App\Models\AttemptScore;
 use App\Models\Scenario;
 use App\Models\User;
 
@@ -14,6 +13,8 @@ use App\Models\User;
  */
 class ScenarioPicker
 {
+    public function __construct(private readonly ProgressStats $stats) {}
+
     public function for(User $user): ?Scenario
     {
         $lookingFor = $user->datingProfile()->first()?->looking_for ?? LookingFor::Everyone;
@@ -28,19 +29,8 @@ class ScenarioPicker
                 ->get()->sortBy('last_attempt')->first();
         }
 
-        $rank = array_flip($this->skillsFromWeakest($user));
+        $rank = array_flip($this->stats->skillsFromWeakest($user));
 
         return $new->sortBy(fn (Scenario $s) => $rank[$s->skill_focus_id] ?? PHP_INT_MAX)->first();
-    }
-
-    /** @return list<int> */
-    private function skillsFromWeakest(User $user): array
-    {
-        return AttemptScore::query()
-            ->whereHas('attempt', fn ($q) => $q->where('user_id', $user->id))
-            ->groupBy('skill_id')
-            ->orderByRaw('avg(score), skill_id')
-            ->pluck('skill_id')
-            ->all();
     }
 }

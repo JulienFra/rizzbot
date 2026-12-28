@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -21,9 +22,7 @@ Route::get('legal', function () {
     ]);
 })->name('legal');
 
-Route::get('dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified', 'onboarded'])->name('dashboard');
+Route::get('dashboard', DashboardController::class)->middleware(['auth', 'verified', 'onboarded'])->name('dashboard');
 
 require __DIR__.'/admin.php';
 require __DIR__.'/onboarding.php';

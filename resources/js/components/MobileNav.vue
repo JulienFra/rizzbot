@@ -1,19 +1,19 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { ChartColumn, Dumbbell, House, MessageCircleHeart, UserRound } from 'lucide-vue-next';
+import { Dumbbell, House, MessageCircleHeart, TrendingUp, UserRound } from 'lucide-vue-next';
 
 // Bottom bar on phones (§5, O3). Administration stays in the side menu.
 const items = [
     { title: 'Accueil', url: '/dashboard', icon: House },
     { title: 'Rizz', url: '/entrainement', icon: Dumbbell },
     { title: 'Opener', url: '/openers', icon: MessageCircleHeart },
-    { title: 'Stats', url: '/openers/stats', icon: ChartColumn },
+    { title: 'Évolution', url: '/evolution', icon: TrendingUp },
     { title: 'Compte', url: '/settings/profile', icon: UserRound },
 ];
 
 const page = usePage();
 
-// The most specific matching entry wins: /openers/stats is "Stats", not "Opener".
+// The most specific matching entry wins.
 function isActive(url: string) {
     const path = page.url.split('?')[0];
     const best = items.filter((item) => path === item.url || path.startsWith(`${item.url}/`)).sort((a, b) => b.url.length - a.url.length)[0];
