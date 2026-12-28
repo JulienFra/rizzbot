@@ -45,7 +45,7 @@ function spyProvider(?array $answer = null): object
 }
 
 it('creates the match and three openers', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->withProfile()->create();
 
     $this->actingAs($user)->post('/openers', matchInput())->assertRedirect();
 
@@ -67,7 +67,7 @@ it('sends neither identity nor orientation, and keeps user text inside its delim
 it('stores nothing when the model refuses', function () {
     spyProvider(['refused' => true, 'refusal_reason' => 'mineur', 'openers' => []]);
 
-    $this->actingAs(User::factory()->create())->from('/openers')->post('/openers', matchInput())->assertSessionHasErrors('ai');
+    $this->actingAs(User::factory()->withProfile()->create())->from('/openers')->post('/openers', matchInput())->assertSessionHasErrors('ai');
 
     expect(MatchProfile::count())->toBe(0)->and(Opener::count())->toBe(0);
 });
@@ -75,7 +75,7 @@ it('stores nothing when the model refuses', function () {
 it('keeps the input and stores nothing when the AI fails', function () {
     spyProvider(['refused' => false, 'openers' => []]);
 
-    $this->actingAs(User::factory()->create())->from('/openers')->post('/openers', matchInput())
+    $this->actingAs(User::factory()->withProfile()->create())->from('/openers')->post('/openers', matchInput())
         ->assertSessionHasErrors('ai')
         ->assertSessionHasInput('nickname', 'Alex');
 
@@ -83,7 +83,7 @@ it('keeps the input and stores nothing when the AI fails', function () {
 });
 
 it('refuses full names and contact details', function (array $input, string $field) {
-    $this->actingAs(User::factory()->create())->post('/openers', matchInput($input))->assertSessionHasErrors($field);
+    $this->actingAs(User::factory()->withProfile()->create())->post('/openers', matchInput($input))->assertSessionHasErrors($field);
 
     expect(AiCall::count())->toBe(0);
 })->with([
@@ -95,7 +95,7 @@ it('refuses full names and contact details', function (array $input, string $fie
 ]);
 
 it('applies the daily quota of the tier', function () {
-    $this->actingAs(User::factory()->create());
+    $this->actingAs(User::factory()->withProfile()->create());
     foreach (range(1, 3) as $i) {
         $this->post('/openers', matchInput())->assertSessionHasNoErrors();
     }
@@ -107,7 +107,7 @@ it('applies the daily quota of the tier', function () {
 
 it('answers 404 on someone else’s match and opener', function () {
     $opener = Opener::factory()->create();
-    $this->actingAs(User::factory()->create());
+    $this->actingAs(User::factory()->withProfile()->create());
 
     $this->get("/openers/{$opener->match_profile_id}")->assertNotFound();
     $this->delete("/openers/{$opener->match_profile_id}")->assertNotFound();
@@ -117,7 +117,7 @@ it('answers 404 on someone else’s match and opener', function () {
 });
 
 it('computes the reply rate without calling the model', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->withProfile()->create();
     $match = MatchProfile::factory()->create(['user_id' => $user->id, 'platform' => 'tinder']);
     Opener::factory()->create(['match_profile_id' => $match->id, 'tone' => 'funny', 'status' => 'replied']);
     Opener::factory()->create(['match_profile_id' => $match->id, 'tone' => 'funny', 'status' => 'no_reply']);
@@ -134,7 +134,7 @@ it('computes the reply rate without calling the model', function () {
 });
 
 it('lets the owner follow and delete a match', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->withProfile()->create();
     $opener = Opener::factory()->create(['match_profile_id' => MatchProfile::factory()->create(['user_id' => $user->id])->id]);
     $this->actingAs($user);
 
@@ -148,13 +148,13 @@ it('lets the owner follow and delete a match', function () {
 });
 
 it('names the fields in French in its errors', function () {
-    $this->actingAs(User::factory()->create())->post('/openers', matchInput(['nickname' => '']));
+    $this->actingAs(User::factory()->withProfile()->create())->post('/openers', matchInput(['nickname' => '']));
 
     expect(session('errors')->first('nickname'))->toContain('prénom ou pseudo');
 });
 
 it('says on the screen when no real model is behind the answers', function () {
-    $this->actingAs(User::factory()->create());
+    $this->actingAs(User::factory()->withProfile()->create());
 
     $this->get('/openers')->assertInertia(fn ($page) => $page->where('demo', true));
 

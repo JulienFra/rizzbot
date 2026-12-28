@@ -16,6 +16,7 @@ function validRegistration(array $overrides = []): array
         'email' => 'julien@example.com',
         'password' => 'password-solide',
         'password_confirmation' => 'password-solide',
+        'age_confirmed' => true,
     ], $overrides);
 }
 

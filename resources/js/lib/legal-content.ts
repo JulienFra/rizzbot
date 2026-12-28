@@ -39,7 +39,13 @@ export const processings: Processing[] = [
         basis: 'Contrat',
         duration: "Jusqu'à la suppression de ton compte",
         recipients: "L'hébergeur ; OpenRouter et le fournisseur du modèle (seulement ce qui sert à la demande)",
-        upcoming: true,
+    },
+    {
+        why: 'Choisir des exercices avec les personnes à qui tu veux parler',
+        data: 'Femmes ou hommes, seulement si tu le précises. Ce choix peut révéler ton orientation sexuelle (donnée sensible)',
+        basis: 'Ton consentement explicite (RGPD, art. 9), que tu retires en revenant à « Tout le monde »',
+        duration: "Jusqu'au retrait de ton consentement ou à la suppression de ton compte",
+        recipients: "L'hébergeur. Jamais envoyé à l'IA",
     },
     {
         why: 'Noter tes réponses au « Rizz du jour » et suivre ta progression',

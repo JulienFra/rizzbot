@@ -15,6 +15,7 @@ const form = useForm({
     email: '',
     password: '',
     password_confirmation: '',
+    age_confirmed: false,
 });
 
 const submit = () => {
@@ -98,7 +99,15 @@ const submit = () => {
                     <InputError :message="form.errors.password_confirmation" />
                 </div>
 
-                <Button type="submit" class="mt-2 w-full" tabindex="5" :disabled="form.processing">
+                <div class="grid gap-2">
+                    <label class="flex items-start gap-2 text-sm">
+                        <input v-model="form.age_confirmed" type="checkbox" required tabindex="5" class="mt-1" />
+                        J'ai 18 ans ou plus.
+                    </label>
+                    <InputError :message="form.errors.age_confirmed" />
+                </div>
+
+                <Button type="submit" class="mt-2 w-full" tabindex="6" :disabled="form.processing">
                     <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
                     Créer mon compte
                 </Button>
@@ -106,7 +115,7 @@ const submit = () => {
 
             <div class="text-center text-sm text-muted-foreground">
                 Déjà un compte ?
-                <TextLink :href="route('login')" class="underline underline-offset-4" tabindex="6">Se connecter</TextLink>
+                <TextLink :href="route('login')" class="underline underline-offset-4" tabindex="7">Se connecter</TextLink>
             </div>
         </form>
     </AuthBase>
