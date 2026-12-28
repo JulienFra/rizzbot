@@ -1,12 +1,12 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ShowcaseController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome');
-})->name('home');
+Route::get('/', [ShowcaseController::class, 'home'])->name('home');
+Route::get('tarifs', [ShowcaseController::class, 'pricing'])->name('pricing');
 
 // Legal page (O7): public, linked from every page. Data in config/legal.php.
 Route::get('legal', function () {

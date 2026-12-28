@@ -44,9 +44,9 @@ D'abord ce qu'on retire :
 - [x] Journal `AiCall` sans texte, purgé à 12 mois : [#9](https://github.com/JulienFra/rizzbot/issues/9)
 - [x] Profils de matchs et accroches purgés à 30 jours, données minimales envoyées au modèle : [#10](https://github.com/JulienFra/rizzbot/issues/10)
 - [ ] OpenRouter sans conservation des requêtes (fait dans le code), marquage à noter au choix du modèle : [#11](https://github.com/JulienFra/rizzbot/issues/11)
-- [ ] Cascade sur toutes les futures tables liées au compte + test : [#12](https://github.com/JulienFra/rizzbot/issues/12)
+- [x] Cascade sur toutes les tables liées au compte + test : [#12](https://github.com/JulienFra/rizzbot/issues/12)
 - [x] Inscription réservée aux 18 ans et plus (onboarding) : [#13](https://github.com/JulienFra/rizzbot/issues/13)
-- [ ] Page pricing « démo, aucun paiement » : [#14](https://github.com/JulienFra/rizzbot/issues/14)
+- [x] Page pricing « démo, aucun paiement » : [#14](https://github.com/JulienFra/rizzbot/issues/14)
 - [x] Refus mineur ou harcèlement sans rien enregistrer : [#15](https://github.com/JulienFra/rizzbot/issues/15)
 - [ ] Bonus : bouton « Télécharger mes données » : [#16](https://github.com/JulienFra/rizzbot/issues/16)
 
@@ -56,7 +56,7 @@ D'abord ce qu'on retire :
 | --- | --- |
 | Éditeurs, hébergeur HOSTKEY | [`config/legal.php`](../config/legal.php), [`Legal.vue:73-81`](../resources/js/pages/Legal.vue#L73-L81) |
 | Une adresse de contact (une par membre) | [`config/legal.php:12`](../config/legal.php#L12) (remplaçable par `LEGAL_CONTACT_EMAIL`), test [`LegalPageTest.php`](../tests/Feature/Legal/LegalPageTest.php) |
-| Aucun paiement, Premium par l'admin | Rien à vendre dans le code ; pricing : [#14](https://github.com/JulienFra/rizzbot/issues/14) |
+| Aucun paiement, Premium par l'admin | [`PricingTable.vue`](../resources/js/components/PricingTable.vue) (« Démo, aucun paiement »), test [`ShowcaseTest.php`](../tests/Feature/ShowcaseTest.php) |
 | Réservé aux 18 ans ou plus | Case à l'inscription [`RegisterRequest.php`](../app/Http/Requests/Auth/RegisterRequest.php), âge ≥ 18 [`SaveDatingProfileRequest.php`](../app/Http/Requests/Onboarding/SaveDatingProfileRequest.php), test [`OnboardingTest.php`](../tests/Feature/Onboarding/OnboardingTest.php) |
 | Préférence enregistrée seulement avec consentement, retirable, jamais envoyée à l'IA | [`SaveDatingProfileRequest.php`](../app/Http/Requests/Onboarding/SaveDatingProfileRequest.php), [`OpenerPrompt.php`](../app/Services/Opener/OpenerPrompt.php), test [`OnboardingTest.php`](../tests/Feature/Onboarding/OnboardingTest.php) |
 | Aucun traceur, aucun contenu d'un autre site | F12 (ci-dessus) ; [`app.blade.php`](../resources/views/app.blade.php) sans script ni police externe |
@@ -64,7 +64,7 @@ D'abord ce qu'on retire :
 | Sessions supprimées avec le compte | [`2026_12_12_120000_cascade_sessions_on_user_delete.php:24`](../database/migrations/2026_12_12_120000_cascade_sessions_on_user_delete.php#L24) + test |
 | Journaux : 14 jours, puis 3 × 10 Mo | `/etc/logrotate.d/nginx` (VPS), [`docker-compose.yml:9-10`](../docker-compose.yml#L9-L10) |
 | Modifier pseudo et e-mail dans « Mon profil » | [`settings/Profile.vue:49`](../resources/js/pages/settings/Profile.vue#L49), [`ProfileUpdateRequest.php`](../app/Http/Requests/Settings/ProfileUpdateRequest.php) |
-| Bouton « Supprimer mon compte », immédiat et définitif | [`DeleteUser.vue`](../resources/js/components/DeleteUser.vue), [`ProfileController.php:56`](../app/Http/Controllers/Settings/ProfileController.php#L56) ; tables futures : [#12](https://github.com/JulienFra/rizzbot/issues/12) |
+| Bouton « Supprimer mon compte », immédiat et définitif | [`DeleteUser.vue`](../resources/js/components/DeleteUser.vue), [`ProfileController.php:56`](../app/Http/Controllers/Settings/ProfileController.php#L56) ; toutes les tables : test [`CascadeDeletionTest.php`](../tests/Feature/Domain/CascadeDeletionTest.php) |
 | Copie des données sur demande, réponse dans le mois | Par e-mail à l'adresse de contact ([`config/legal.php`](../config/legal.php)) ; bouton : [#16](https://github.com/JulienFra/rizzbot/issues/16) |
 | HTTPS, mots de passe hachés, base inaccessible d'Internet | Certbot sur le VPS, HSTS [`docker/nginx/default.conf:17`](../docker/nginx/default.conf#L17) ; [`User.php:59`](../app/Models/User.php#L59) ; `db` sans port publié dans [`docker-compose.yml`](../docker-compose.yml) |
 | Fournisseurs qui ne conservent pas les requêtes ; ni e-mail ni identifiant envoyés | [`OpenRouterProvider.php:73`](../app/Services/Ai/OpenRouterProvider.php#L73) (`data_collection: deny`, `zdr`) ; contenu envoyé par l'Opener : [`OpenerPrompt.php`](../app/Services/Opener/OpenerPrompt.php) |

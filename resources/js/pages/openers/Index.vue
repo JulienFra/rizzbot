@@ -116,7 +116,10 @@ const field = 'w-full rounded-md border border-input bg-background px-3 py-2 tex
                         <Button type="submit" class="self-start" :disabled="form.processing || remaining === 0">
                             {{ form.processing ? 'Le coach réfléchit…' : 'Générer des accroches' }}
                         </Button>
-                        <p v-if="remaining === 0" class="text-sm text-muted-foreground">Limite du jour atteinte. Reviens demain ou passe Premium.</p>
+                        <p v-if="remaining === 0" class="text-sm text-muted-foreground">
+                            Limite du jour atteinte. Reviens demain ou
+                            <Link :href="route('pricing')" class="underline underline-offset-4">passe Premium</Link>.
+                        </p>
                     </form>
                 </CardContent>
             </Card>

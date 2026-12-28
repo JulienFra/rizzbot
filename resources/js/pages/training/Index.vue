@@ -96,7 +96,10 @@ const date = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString('fr
                             <span class="text-sm text-muted-foreground">Il te reste {{ remaining }} Rizz aujourd'hui.</span>
                         </div>
                     </form>
-                    <p v-else class="text-sm font-medium">Tu as fini pour aujourd'hui. Reviens demain pour cet exercice, ou passe Premium.</p>
+                    <p v-else class="text-sm font-medium">
+                        Tu as fini pour aujourd'hui. Reviens demain pour cet exercice, ou
+                        <Link :href="route('pricing')" class="underline underline-offset-4">passe Premium</Link>.
+                    </p>
                 </CardContent>
             </Card>
             <p v-else class="text-sm text-muted-foreground">Aucun exercice disponible pour le moment.</p>

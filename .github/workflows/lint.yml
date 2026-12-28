@@ -37,3 +37,6 @@ jobs:
 
       - name: Lint Frontend
         run: npx eslint .
+
+      - name: Check Frontend Types
+        run: npx vue-tsc --noEmit

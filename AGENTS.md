@@ -62,6 +62,6 @@ Les skills du groupe vivent dans `.agents/skills/`. Claude Code les lit dans `.c
 | lancer l'application | `composer run dev` (serveur Laravel, file d'attente et Vite) |
 | lint et format PHP | `./vendor/bin/pint` (vérif : `./vendor/bin/pint --test`) |
 | lint et format JS/TS | `npm run lint` puis `npm run format:check` |
-| types ou analyse statique | `npx vue-tsc --noEmit` (pas encore bloquant : erreurs héritées du starter kit, voir le skill) |
+| types ou analyse statique | `npx vue-tsc --noEmit` (bloquant en CI) |
 | tests | `php artisan test` (Windows : `php -d extension=pdo_sqlite vendor/bin/pest`), toujours avec `AI_DRIVER=fake` |
 | build | `npm run build` |
