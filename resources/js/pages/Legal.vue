@@ -150,10 +150,8 @@ const contactEmails = props.legal.contactEmails;
                     Supprimer ton compte et toutes tes données : bouton « Supprimer mon compte » dans « Mon profil ». La suppression est immédiate et
                     définitive.
                 </li>
-                <li>
-                    Obtenir une copie de tes données, t'opposer à un traitement : écris à {{ contactEmails.join(' ou ') }}. Nous répondons dans le
-                    mois.
-                </li>
+                <li>Obtenir une copie de tes données : bouton « Télécharger mes données » dans « Mon profil ».</li>
+                <li>T'opposer à un traitement ou poser une question : écris à {{ contactEmails.join(' ou ') }}. Nous répondons dans le mois.</li>
                 <li>
                     Te plaindre : Autorité de protection des données (APD), rue de la Presse 35, 1000 Bruxelles,
                     <a href="https://www.autoriteprotectiondonnees.be" class="underline" rel="noopener noreferrer">autoriteprotectiondonnees.be</a>.

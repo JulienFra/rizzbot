@@ -28,6 +28,7 @@ composer run dev              # http://localhost:8000
 ```bash
 ./vendor/bin/pint --test
 npm run lint
+npx vue-tsc --noEmit
 npm run build
 php artisan test              # Windows : php -d extension=pdo_sqlite vendor/bin/pest
 ```
@@ -65,7 +66,7 @@ Tous les appels passent par `App\Services\Ai\AiClient` (journal, quotas, budget,
 php artisan ai:eval fournisseur/modele-a fournisseur/modele-b
 ```
 
-La commande passe les cas de [`resources/eval/openers.json`](resources/eval/openers.json) et écrit un rapport dans `storage/app/ai-eval/` (réussite, coût, latence, textes). Avec `AI_DRIVER=openrouter`, chaque modèle coûte au moins 5 appels sur le crédit du projet, dans la limite du budget journalier.
+La commande passe les cas de [`resources/eval/`](resources/eval/) (5 accroches, 5 réponses à noter) et écrit un rapport dans `storage/app/ai-eval/` (réussite, coût, latence, textes). Avec `AI_DRIVER=openrouter`, chaque modèle coûte au moins 10 appels sur le crédit du projet, dans la limite du budget journalier.
 
 ## Lancer avec Docker (comme en production)
 

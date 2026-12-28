@@ -9,15 +9,14 @@ Julien reprend tout le code restant. Le déploiement est automatique après une 
 | Ticket | Sujet | Statut |
 | --- | --- | --- |
 | JU-004 | Onboarding et case 18 ans | en revue (PR #22) |
-| JU-005 | Policies et middleware admin | en revue (avec JU-006) |
-| JU-006 | F1 Rizz du jour | en revue (`feature/rizz-du-jour`) |
-| JU-007 | F2 Mon évolution | ouvert |
-| JU-008 | Landing, tarifs, tableau de bord | ouvert |
-| JU-009 | /legal, AiBadge, suppression de compte | en cours (adresses de contact : PR #21) |
+| JU-005, JU-006 | Policies, F1 Rizz du jour | en revue (PR #23) |
+| JU-007 | F2 Mon évolution, tableau de bord | en revue (PR #24) |
+| JU-008 | Accueil et tarifs | en revue (PR #25) |
+| JU-009 | /legal, export et suppression du compte | en revue (`feature/export-et-evaluation`) |
 
 ## Prochaine action
 
-1. Fusionner #21, #22, puis la PR du Rizz du jour.
+1. Fusionner les PR dans l'ordre : #21, #22, #23, #24, #25, puis l'export.
 2. Sur le VPS : clé OpenRouter, modèle, prix, `DEMO_PASSWORD`, puis `DemoSeeder`.
-3. JU-007, puis JU-008.
-4. Comparer 2 ou 3 modèles (`ai:eval`), captures, rapport PDF, carnets.
+3. Comparer 2 ou 3 modèles avec `ai:eval`, noter le marquage du modèle choisi (#11).
+4. Captures, rapport PDF (UML), carnets, oral.

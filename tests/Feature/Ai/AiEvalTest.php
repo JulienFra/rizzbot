@@ -14,8 +14,8 @@ it('compares models and writes a report, without counting as user actions', func
 
     $this->artisan('ai:eval', ['models' => ['a/one', 'b/two'], '--output' => $path])->assertSuccessful();
 
-    expect(File::get($path))->toContain('fake (a/one)', 'fake (b/two)', '4/5')
-        ->and(AiCall::where('feature', AiFeature::Diagnostic)->count())->toBe(10);
+    expect(File::get($path))->toContain('fake (a/one)', 'fake (b/two)', '| 4/5 | 1/5 |')
+        ->and(AiCall::where('feature', AiFeature::Diagnostic)->count())->toBe(20);
 
     File::delete($path);
 });

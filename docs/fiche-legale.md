@@ -48,7 +48,7 @@ D'abord ce qu'on retire :
 - [x] Inscription réservée aux 18 ans et plus (onboarding) : [#13](https://github.com/JulienFra/rizzbot/issues/13)
 - [x] Page pricing « démo, aucun paiement » : [#14](https://github.com/JulienFra/rizzbot/issues/14)
 - [x] Refus mineur ou harcèlement sans rien enregistrer : [#15](https://github.com/JulienFra/rizzbot/issues/15)
-- [ ] Bonus : bouton « Télécharger mes données » : [#16](https://github.com/JulienFra/rizzbot/issues/16)
+- [x] Bonus : bouton « Télécharger mes données » : [#16](https://github.com/JulienFra/rizzbot/issues/16)
 
 ## Les promesses de notre page
 
@@ -65,7 +65,7 @@ D'abord ce qu'on retire :
 | Journaux : 14 jours, puis 3 × 10 Mo | `/etc/logrotate.d/nginx` (VPS), [`docker-compose.yml:9-10`](../docker-compose.yml#L9-L10) |
 | Modifier pseudo et e-mail dans « Mon profil » | [`settings/Profile.vue:49`](../resources/js/pages/settings/Profile.vue#L49), [`ProfileUpdateRequest.php`](../app/Http/Requests/Settings/ProfileUpdateRequest.php) |
 | Bouton « Supprimer mon compte », immédiat et définitif | [`DeleteUser.vue`](../resources/js/components/DeleteUser.vue), [`ProfileController.php:56`](../app/Http/Controllers/Settings/ProfileController.php#L56) ; toutes les tables : test [`CascadeDeletionTest.php`](../tests/Feature/Domain/CascadeDeletionTest.php) |
-| Copie des données sur demande, réponse dans le mois | Par e-mail à l'adresse de contact ([`config/legal.php`](../config/legal.php)) ; bouton : [#16](https://github.com/JulienFra/rizzbot/issues/16) |
+| Copie des données par un bouton ; autres demandes par e-mail, réponse dans le mois | [`PersonalDataExport.php`](../app/Services/PersonalDataExport.php), test [`DataExportTest.php`](../tests/Feature/Settings/DataExportTest.php) ; [`config/legal.php`](../config/legal.php) |
 | HTTPS, mots de passe hachés, base inaccessible d'Internet | Certbot sur le VPS, HSTS [`docker/nginx/default.conf:17`](../docker/nginx/default.conf#L17) ; [`User.php:59`](../app/Models/User.php#L59) ; `db` sans port publié dans [`docker-compose.yml`](../docker-compose.yml) |
 | Fournisseurs qui ne conservent pas les requêtes ; ni e-mail ni identifiant envoyés | [`OpenRouterProvider.php:73`](../app/Services/Ai/OpenRouterProvider.php#L73) (`data_collection: deny`, `zdr`) ; contenu envoyé par l'Opener : [`OpenerPrompt.php`](../app/Services/Opener/OpenerPrompt.php) |
 | Transfert USA encadré par les clauses contractuelles types | Politique d'OpenRouter (openrouter.ai/privacy) à relire au choix du modèle : [#11](https://github.com/JulienFra/rizzbot/issues/11) |
