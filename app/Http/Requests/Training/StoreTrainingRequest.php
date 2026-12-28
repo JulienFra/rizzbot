@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Http\Requests\Training;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreTrainingRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this->user() !== null;
+    }
+
+    /** @return array<string, list<string>> */
+    public function rules(): array
+    {
+        return [
+            'scenario_id' => ['bail', 'required', 'integer'],
+            'answer' => ['bail', 'required', 'string', 'min:10', 'max:500'],
+        ];
+    }
+
+    /** @return array<string, string> */
+    public function attributes(): array
+    {
+        return ['answer' => 'réponse', 'scenario_id' => 'exercice'];
+    }
+}

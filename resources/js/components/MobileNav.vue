@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { ChartColumn, House, MessageCircleHeart, UserRound } from 'lucide-vue-next';
+import { ChartColumn, Dumbbell, House, MessageCircleHeart, UserRound } from 'lucide-vue-next';
 
 // Bottom bar on phones (§5, O3). Administration stays in the side menu.
 const items = [
     { title: 'Accueil', url: '/dashboard', icon: House },
+    { title: 'Rizz', url: '/entrainement', icon: Dumbbell },
     { title: 'Opener', url: '/openers', icon: MessageCircleHeart },
     { title: 'Stats', url: '/openers/stats', icon: ChartColumn },
     { title: 'Compte', url: '/settings/profile', icon: UserRound },
@@ -23,7 +24,7 @@ function isActive(url: string) {
 
 <template>
     <nav aria-label="Navigation principale" class="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden">
-        <ul class="grid grid-cols-4">
+        <ul class="grid grid-cols-5">
             <li v-for="item in items" :key="item.url">
                 <Link
                     :href="item.url"

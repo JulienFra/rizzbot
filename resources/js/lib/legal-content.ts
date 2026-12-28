@@ -53,7 +53,6 @@ export const processings: Processing[] = [
         basis: 'Contrat',
         duration: "Jusqu'à la suppression de ton compte",
         recipients: "L'hébergeur ; OpenRouter et le fournisseur du modèle (ta réponse et le scénario)",
-        upcoming: true,
     },
     {
         why: 'Proposer des premiers messages (« Opener »)',
@@ -104,6 +103,12 @@ export const storedItems: StoredItem[] = [
         kind: 'Stockage local',
         purpose: 'Garder le message en cours de l’administrateur sur la page de test de l’IA',
         duration: 'Jusqu’à ce que le champ soit vidé',
+    },
+    {
+        name: 'rizzbot.training.draft',
+        kind: 'Stockage local',
+        purpose: 'Garder ta réponse au « Rizz du jour » si l’envoi échoue',
+        duration: 'Jusqu’à un envoi réussi',
     },
     {
         name: 'rizzbot.opener.draft',
