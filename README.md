@@ -56,6 +56,7 @@ Tous les appels passent par `App\Services\Ai\AiClient` (journal, quotas, budget,
 | Page (admin) | Contenu |
 | --- | --- |
 | `/admin/costs` | coûts par jour et par utilisateur, coût moyen, crédit consommé, pricing |
+| `/admin/calls` | journal : un appel par ligne, filtres par personne, fonction et résultat |
 | `/admin/settings` | simulateur des 4 pannes et message de test |
 | `/admin/users` | changement de palier (pas de paiement réel) |
 | `/admin/scenarios` | scénarios d'entraînement |

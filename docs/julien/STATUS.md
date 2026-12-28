@@ -16,7 +16,7 @@ Julien reprend tout le code restant. Le déploiement est automatique après une 
 
 ## Prochaine action
 
-1. Fusionner les PR dans l'ordre : #21, #22, #23, #24, #25, puis l'export.
+1. Fusionner les PR dans l'ordre : #21, #22, #23, #24, #25, #26, puis le journal IA de l'admin.
 2. Sur le VPS : clé OpenRouter, modèle, prix, `DEMO_PASSWORD`, puis `DemoSeeder`.
 3. Comparer 2 ou 3 modèles avec `ai:eval`, noter le marquage du modèle choisi (#11).
 4. Captures, rapport PDF (UML), carnets, oral.
