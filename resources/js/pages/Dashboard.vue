@@ -44,9 +44,7 @@ defineProps<{
                     <CardHeader><CardTitle class="text-base">Opener</CardTitle></CardHeader>
                     <CardContent class="flex flex-col items-start gap-3 text-sm">
                         <p>
-                            Un nouveau match ? Trouve ton premier message. Il te reste {{ quota.opener }} génération{{
-                                quota.opener > 1 ? 's' : ''
-                            }}
+                            Un nouveau match ? Trouve ton premier message. Il te reste {{ quota.opener }} génération{{ quota.opener > 1 ? 's' : '' }}
                             aujourd'hui.
                         </p>
                         <Button as-child variant="outline"><Link :href="route('openers.index')">Préparer un message</Link></Button>
