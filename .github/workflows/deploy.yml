@@ -24,8 +24,8 @@ jobs:
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
         run: |
           if [ -z "$VPS_HOST" ] || [ -z "$VPS_USER" ] || [ -z "$VPS_SSH_KEY" ]; then
-            echo "::warning::VPS secrets are missing: nothing deployed."
-            exit 0
+            echo "::error::VPS secrets are missing: nothing deployed."
+            exit 1
           fi
           install -m 700 -d ~/.ssh
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy
@@ -36,7 +36,9 @@ jobs:
           cd /opt/rizzbot
           git pull --ff-only origin main
           docker compose up -d --build
-          docker compose exec -T app php artisan migrate --force
-          docker compose exec -T app php artisan db:seed --class=ReferenceDataSeeder --force
-          docker compose exec -T app php artisan optimize
+          # The script itself comes from stdin: without /dev/null, the first exec would swallow the rest.
+          docker compose exec -T app php artisan migrate --force < /dev/null
+          docker compose exec -T app php artisan db:seed --class=ReferenceDataSeeder --force < /dev/null
+          docker compose exec -T app php artisan optimize < /dev/null
+          echo "Deployed $(git log -1 --oneline)"
           REMOTE
