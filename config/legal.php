@@ -7,7 +7,11 @@
 
 return [
     'editors' => env('LEGAL_EDITORS', 'Julien et Florentin, étudiants en 5IDEV'),
-    'contact_email' => env('LEGAL_CONTACT_EMAIL') ?: 'florentintest123@gmail.com',
+    // One address per group member (school addresses). LEGAL_CONTACT_EMAIL can replace
+    // them: several addresses separated by commas.
+    'contact_emails' => array_values(array_filter(array_map('trim', explode(',',
+        env('LEGAL_CONTACT_EMAIL') ?: 'julien.francis@ifosup.wavre.be,florentin.muraille@ifosup.wavre.be'
+    )))),
     'school' => env('LEGAL_SCHOOL', 'projet d\'étudiants de l\'IFOSUP (Projet d\'intégration de développement, 5IDEV)'),
     'host' => env('LEGAL_HOST', 'HOSTKEY B.V. (Pays-Bas), serveur situé dans l\'Union européenne'),
     'last_update' => '2026-12-14',

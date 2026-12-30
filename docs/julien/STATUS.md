@@ -1,27 +1,22 @@
-# État de Julien, mis à jour le 2026-12-12
+# État de Julien, mis à jour le 2026-12-28
 
 ## Où j'en suis
 
-RizzBot est en production sur https://rizzbot.82-25-58-90.sslip.io (starter kit, HTTPS, Docker sur le VPS, déploiement manuel en attendant le `deploy.yml` de Florentin). Le domaine métier n'existe pas encore. La revue n°2 a lieu le 15 décembre.
+Julien reprend tout le code restant. Le déploiement est automatique après une fusion sur `main` (`deploy.yml`). La production tourne avec l'IA factice : la clé OpenRouter n'est pas encore renseignée. Remise le dimanche 3 janvier 2027 à 23 h 59, oral le 5.
 
 ## Tickets ouverts
 
 | Ticket | Sujet | Statut |
 | --- | --- | --- |
-| JU-003 | Migrations, modèles, seeders | en revue (`feature/domaine`) |
-| JU-004 | Onboarding DatingProfile + case 18 ans | ouvert |
-| JU-005 | Policies + middleware admin | ouvert |
-| JU-006 | F1 Rizz du jour | ouvert |
-| JU-007 | F2 Mon évolution | ouvert |
-| JU-008 | Landing et tarifs | ouvert |
-| JU-009 | /legal, AiBadge, suppression de compte | en cours (page en ligne, AiBadge avec F1) |
+| JU-004 | Onboarding et case 18 ans | en revue (PR #22) |
+| JU-005, JU-006 | Policies, F1 Rizz du jour | en revue (PR #23) |
+| JU-007 | F2 Mon évolution, tableau de bord | en revue (PR #24) |
+| JU-008 | Accueil et tarifs | en revue (PR #25) |
+| JU-009 | /legal, export et suppression du compte | en revue (`feature/export-et-evaluation`) |
 
 ## Prochaine action
 
-Plan validé le 2026-12-12 pour la revue du 15 : Julien reprend aussi `AiClient`, le journal `AiCall` et l'admin (à confirmer avec Florentin, qui prend autre chose).
-
-1. Fusionner `feature/domaine` (lot 1), déployer, lancer `ReferenceDataSeeder` en production (et `DemoSeeder` avec `DEMO_PASSWORD`).
-2. Lot 2 : `AiClient` (OpenRouter + Fake), journal `AiCall`, budget, 4 erreurs O5.
-3. Lot 3 : onboarding (case 18 ans, `looking_for` + consentement) ; mettre à jour la fiche légale (donnée sensible).
-4. Lot 4 : Rizz du jour. Lot 5 : admin (simulateur, journal, coûts par jour et par utilisateur).
-5. Remise Teams du devoir légal avant le 15/12 à 18 h ; renseigner `LEGAL_CONTACT_EMAIL` (#7).
+1. Fusionner les PR dans l'ordre : #21, #22, #23, #24, #25, #26, puis le journal IA de l'admin.
+2. Sur le VPS : clé OpenRouter, modèle, prix, `DEMO_PASSWORD`, puis `DemoSeeder`.
+3. Comparer 2 ou 3 modèles avec `ai:eval`, noter le marquage du modèle choisi (#11).
+4. Captures, rapport PDF (UML), carnets, oral.

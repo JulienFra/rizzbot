@@ -1,35 +1,36 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { ChartColumn, House, MessageCircleHeart, UserRound } from 'lucide-vue-next';
+import { Dumbbell, House, MessageCircleHeart, TrendingUp, UserRound } from 'lucide-vue-next';
 
 // Bottom bar on phones (§5, O3). Administration stays in the side menu.
 const items = [
-    { title: 'Accueil', url: '/dashboard', icon: House },
-    { title: 'Opener', url: '/openers', icon: MessageCircleHeart },
-    { title: 'Stats', url: '/openers/stats', icon: ChartColumn },
-    { title: 'Compte', url: '/settings/profile', icon: UserRound },
+    { title: 'Accueil', href: '/dashboard', icon: House },
+    { title: 'Rizz', href: '/entrainement', icon: Dumbbell },
+    { title: 'Opener', href: '/openers', icon: MessageCircleHeart },
+    { title: 'Évolution', href: '/evolution', icon: TrendingUp },
+    { title: 'Compte', href: '/settings/profile', icon: UserRound },
 ];
 
 const page = usePage();
 
-// The most specific matching entry wins: /openers/stats is "Stats", not "Opener".
+// The most specific matching entry wins.
 function isActive(url: string) {
     const path = page.url.split('?')[0];
-    const best = items.filter((item) => path === item.url || path.startsWith(`${item.url}/`)).sort((a, b) => b.url.length - a.url.length)[0];
+    const best = items.filter((item) => path === item.href || path.startsWith(`${item.href}/`)).sort((a, b) => b.href.length - a.href.length)[0];
 
-    return best?.url === url;
+    return best?.href === url;
 }
 </script>
 
 <template>
     <nav aria-label="Navigation principale" class="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden">
-        <ul class="grid grid-cols-4">
-            <li v-for="item in items" :key="item.url">
+        <ul class="grid grid-cols-5">
+            <li v-for="item in items" :key="item.href">
                 <Link
-                    :href="item.url"
-                    :aria-current="isActive(item.url) ? 'page' : undefined"
+                    :href="item.href"
+                    :aria-current="isActive(item.href) ? 'page' : undefined"
                     class="flex h-14 flex-col items-center justify-center gap-1 text-xs"
-                    :class="isActive(item.url) ? 'font-semibold text-foreground' : 'text-muted-foreground'"
+                    :class="isActive(item.href) ? 'font-semibold text-foreground' : 'text-muted-foreground'"
                 >
                     <component :is="item.icon" class="size-5" aria-hidden="true" />
                     {{ item.title }}

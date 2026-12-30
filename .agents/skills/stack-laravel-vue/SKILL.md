@@ -55,7 +55,7 @@ Ce skill décrit la stack du projet et la façon dont le groupe veut qu'on y tra
 | # | Commande | Ce qu'elle attrape |
 | --- | --- | --- |
 | 1 | `./vendor/bin/pint --test` puis `npm run lint` et `npm run format:check` | style PHP, erreurs ESLint, formatage |
-| 2 | `npx vue-tsc --noEmit` (pas encore bloquant, voir « Pièges ») | erreurs de types TS/Vue |
+| 2 | `npx vue-tsc --noEmit` (bloquant en CI) | erreurs de types TS/Vue |
 | 3 | `php artisan test` (Windows : `php -d extension=pdo_sqlite vendor/bin/pest`) | régressions, quotas, Policies, journal IA (avec `AI_DRIVER=fake`) |
 | 4 | `npm run build` | build Vite cassé, import manquant |
 | 5 | l'essai réel : l'écran en 375 px de large ; pour l'IA, un vrai appel en production avec son coût relevé sur `/admin/costs` | ce que les tests ne voient pas |
@@ -66,7 +66,6 @@ Avant de dire « fini », lance-les dans cet ordre et montre les sorties réelle
 
 - **`could not find driver` (sqlite) au `composer create-project` ou à `php artisan test` sous Windows** : le PHP de Windows (winget) n'active pas `pdo_sqlite` par défaut, alors que `phpunit.xml` du starter kit utilise SQLite en mémoire. Lancer `php -d extension=pdo_sqlite vendor/bin/pest`, en attendant que la CI de Florentin passe les tests sur PostgreSQL. `php artisan test` ne transmet pas l'option `-d` (il relance PHP) : appeler Pest directement.
 - **`pint --test` rouge sur du code qu'on n'a pas touché** : Pint plus récent que le code généré. Lancer `./vendor/bin/pint`, puis commiter séparément (« style: »).
-- **`vue-tsc --noEmit` rouge dès l'installation** : le `tsconfig.json` du starter kit v1.0.x référence `vue/tsx` et `./resources/js/types` dans `types`, et `Welcome.vue`/`settings/Profile.vue` ont des erreurs de types. Ne pas bloquer une PR là-dessus. À corriger quand `Welcome.vue` sera remplacée par la landing (JU-008).
 - **Une variable vaut « # commentaire… » dans le conteneur** : Docker Compose (`env_file`) prend un commentaire de fin de ligne comme valeur quand la valeur est vide. Jamais de commentaire après une valeur dans `.env` / `.env.example` : le mettre sur la ligne du dessus.
 - **`./vendor/bin/phpunit` refuse de tourner** (« Please run ./vendor/bin/pest ») dès qu'un test est écrit en syntaxe Pest. Toujours lancer Pest, en local comme en CI.
 - **Un test passe sous Windows mais échoue en CI (« Inertia page component file [...] does not exist »)** : Windows ignore la casse, Linux non ; Inertia cherchait `js/Pages` alors que le starter kit range les pages dans `js/pages`. `config/inertia.php` pointe maintenant sur `js/pages`. Pour reproduire un échec de CI lié à la casse, lancer les tests dans un conteneur Linux, sur une **copie** du projet (un dossier monté depuis Windows ignore aussi la casse).

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureAdmin;
+use App\Http\Middleware\EnsureProfileCompleted;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Services\Ai\AiException;
 use App\Services\Ai\QuotaExceededException;
@@ -22,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Without this, generated URLs would be http:// behind HTTPS.
         $middleware->trustProxies(at: '*');
 
-        $middleware->alias(['admin' => EnsureAdmin::class]);
+        $middleware->alias(['admin' => EnsureAdmin::class, 'onboarded' => EnsureProfileCompleted::class]);
 
         $middleware->web(append: [
             HandleInertiaRequests::class,

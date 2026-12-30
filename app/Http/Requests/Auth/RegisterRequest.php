@@ -36,6 +36,7 @@ class RegisterRequest extends FormRequest
             'name' => $this->usernameRules(),
             'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'string', 'confirmed', Password::defaults()],
+            'age_confirmed' => ['accepted'],
         ];
     }
 
@@ -45,5 +46,13 @@ class RegisterRequest extends FormRequest
     public function attributes(): array
     {
         return ['name' => 'pseudo'];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return ['age_confirmed.accepted' => 'RizzBot est réservé aux personnes de 18 ans ou plus : coche la case pour continuer.'];
     }
 }

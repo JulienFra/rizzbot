@@ -28,6 +28,7 @@ composer run dev              # http://localhost:8000
 ```bash
 ./vendor/bin/pint --test
 npm run lint
+npx vue-tsc --noEmit
 npm run build
 php artisan test              # Windows : php -d extension=pdo_sqlite vendor/bin/pest
 ```
@@ -55,6 +56,7 @@ Tous les appels passent par `App\Services\Ai\AiClient` (journal, quotas, budget,
 | Page (admin) | Contenu |
 | --- | --- |
 | `/admin/costs` | coûts par jour et par utilisateur, coût moyen, crédit consommé, pricing |
+| `/admin/calls` | journal : un appel par ligne, filtres par personne, fonction et résultat |
 | `/admin/settings` | simulateur des 4 pannes et message de test |
 | `/admin/users` | changement de palier (pas de paiement réel) |
 | `/admin/scenarios` | scénarios d'entraînement |
@@ -65,7 +67,7 @@ Tous les appels passent par `App\Services\Ai\AiClient` (journal, quotas, budget,
 php artisan ai:eval fournisseur/modele-a fournisseur/modele-b
 ```
 
-La commande passe les cas de [`resources/eval/openers.json`](resources/eval/openers.json) et écrit un rapport dans `storage/app/ai-eval/` (réussite, coût, latence, textes). Avec `AI_DRIVER=openrouter`, chaque modèle coûte au moins 5 appels sur le crédit du projet, dans la limite du budget journalier.
+La commande passe les cas de [`resources/eval/`](resources/eval/) (5 accroches, 5 réponses à noter) et écrit un rapport dans `storage/app/ai-eval/` (réussite, coût, latence, textes). Avec `AI_DRIVER=openrouter`, chaque modèle coûte au moins 10 appels sur le crédit du projet, dans la limite du budget journalier.
 
 ## Lancer avec Docker (comme en production)
 
