@@ -73,6 +73,7 @@ const date = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString('fr
                 <CardContent class="flex flex-col gap-4">
                     <p class="whitespace-pre-line rounded-lg bg-muted p-3 text-sm">{{ scenario.context }}</p>
 
+                    <p v-if="errors.ai" class="text-sm text-destructive" role="alert">{{ errors.ai }}</p>
                     <form v-if="remaining > 0" class="flex flex-col gap-2" @submit.prevent="submit">
                         <p class="text-sm font-medium">Vous parlez à une IA. Ses réponses peuvent contenir des erreurs.</p>
                         <Label for="answer">Ta réponse</Label>
@@ -88,7 +89,6 @@ const date = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString('fr
                         />
                         <p id="answer-help" class="text-xs text-muted-foreground">{{ form.answer.length }}/500, 10 caractères minimum.</p>
                         <InputError :message="errors.answer || errors.scenario_id" />
-                        <p v-if="errors.ai" class="text-sm text-destructive" role="alert">{{ errors.ai }}</p>
                         <div class="flex flex-wrap items-center gap-3">
                             <Button type="submit" :disabled="form.processing">
                                 {{ form.processing ? 'Le coach réfléchit…' : 'Envoyer au coach' }}

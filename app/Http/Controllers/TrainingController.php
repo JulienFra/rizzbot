@@ -53,7 +53,13 @@ class TrainingController extends Controller
             return back()->withInput()->withErrors(['ai' => 'L’exercice a changé entre-temps. Ta réponse est conservée : relis la nouvelle situation avant de l’envoyer.']);
         }
 
-        return to_route('training.show', $training->play($request->user(), $scenario, $request->validated('answer')));
+        $attempt = $training->play($request->user(), $scenario, $request->validated('answer'));
+
+        if ($attempt === null) {
+            return back()->withInput()->withErrors(['ai' => 'Ici, on ne fait que du Rizz : écris le message que tu enverrais à cette personne. Rien n’a été noté ni enregistré, mais cet essai compte dans ta limite du jour.']);
+        }
+
+        return to_route('training.show', $attempt);
     }
 
     public function show(TrainingAttempt $attempt): Response

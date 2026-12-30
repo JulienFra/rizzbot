@@ -24,4 +24,13 @@ final readonly class AiRequest
         public float $temperature = 0.7,
         public int $maxTokens = 600,
     ) {}
+
+    /**
+     * User text must not be able to close or open a delimiter: anything shaped like a
+     * tag goes away, then the brackets left (« <3 ») are replaced.
+     */
+    public static function escape(string $text): string
+    {
+        return str_replace(['<', '>'], ['‹', '›'], (string) preg_replace('/<\s*\/?\s*\p{L}[^<>]*>/u', ' ', $text));
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Requests\Onboarding;
 use App\Enums\Goal;
 use App\Enums\HumorStyle;
 use App\Enums\LookingFor;
+use App\Rules\NoAiInstruction;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,9 +27,9 @@ class SaveDatingProfileRequest extends FormRequest
             // user keeps the neutral choice.
             'looking_for_consent' => [Rule::when($this->needsConsent(), ['accepted'], ['nullable', 'boolean'])],
             'interests' => ['bail', 'required', 'array', 'min:3', 'max:10'],
-            'interests.*' => ['bail', 'required', 'string', 'max:30', 'distinct:ignore_case'],
+            'interests.*' => ['bail', 'required', 'string', 'max:30', 'distinct:ignore_case', new NoAiInstruction],
             'humor_style' => ['bail', 'required', 'string', Rule::in(HumorStyle::values())],
-            'bio' => ['bail', 'nullable', 'string', 'max:500'],
+            'bio' => ['bail', 'nullable', 'string', 'max:500', new NoAiInstruction],
             'goal' => ['bail', 'required', 'string', Rule::in(Goal::values())],
         ];
     }
