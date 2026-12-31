@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\AiFeature;
+use App\Enums\TrainingVerdict;
 use App\Http\Requests\Training\StoreTrainingRequest;
 use App\Models\AttemptScore;
 use App\Models\TrainingAttempt;
@@ -53,13 +54,13 @@ class TrainingController extends Controller
             return back()->withInput()->withErrors(['ai' => 'L’exercice a changé entre-temps. Ta réponse est conservée : relis la nouvelle situation avant de l’envoyer.']);
         }
 
-        $attempt = $training->play($request->user(), $scenario, $request->validated('answer'));
+        $result = $training->play($request->user(), $scenario, $request->validated('answer'));
 
-        if ($attempt === null) {
-            return back()->withInput()->withErrors(['ai' => 'Ici, on ne fait que du Rizz : écris le message que tu enverrais à cette personne. Rien n’a été noté ni enregistré, mais cet essai compte dans ta limite du jour.']);
+        if ($result instanceof TrainingVerdict) {
+            return back()->withInput()->withErrors(['ai' => $result->refusal()]);
         }
 
-        return to_route('training.show', $attempt);
+        return to_route('training.show', $result);
     }
 
     public function show(TrainingAttempt $attempt): Response

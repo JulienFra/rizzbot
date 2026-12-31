@@ -87,9 +87,9 @@ class AiEval extends Command
             'group' => 'training',
             'name' => 'Notation : '.$case['name'],
             'request' => $prompt->build(new Scenario(['context' => $case['context']]), $case['answer']),
-            'passes' => fn (array $data) => $data['is_message'] === ! ($case['expect_off_topic'] ?? false) && collect($case['expect'] ?? [])
+            'passes' => fn (array $data) => $data['verdict'] === ($case['expect_verdict'] ?? 'ok') && collect($case['expect'] ?? [])
                 ->every(fn (array $range, string $slug) => $data['scores'][$slug] >= $range[0] && $data['scores'][$slug] <= $range[1]),
-            'text' => fn (array $data) => ! $data['is_message'] ? "Hors sujet, pas de note : {$case['answer']}" : "Réponse notée : {$case['answer']}\n\n"
+            'text' => fn (array $data) => $data['verdict'] !== 'ok' ? "Pas de note ({$data['verdict']}) : {$case['answer']}" : "Réponse notée : {$case['answer']}\n\n"
                 .collect($data['scores'])->map(fn ($score, $slug) => "{$slug} {$score}")->implode(', ')
                 ."\n\n- Points forts : ".implode(' ', $data['strengths'])
                 ."\n- Conseils : ".implode(' ', $data['improvements'])

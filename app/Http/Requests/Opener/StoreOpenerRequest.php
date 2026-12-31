@@ -4,6 +4,7 @@ namespace App\Http\Requests\Opener;
 
 use App\Enums\Platform;
 use App\Rules\NoAiInstruction;
+use App\Rules\NoInsult;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -22,7 +23,7 @@ class StoreOpenerRequest extends FormRequest
     {
         return [
             // One word only, so that a full name cannot be typed (§5, F3).
-            'nickname' => ['bail', 'required', 'string', 'max:40', 'regex:/^[\p{L}\p{M}\p{N}_’\'-]+$/u'],
+            'nickname' => ['bail', 'required', 'string', 'max:40', 'regex:/^[\p{L}\p{M}\p{N}_’\'-]+$/u', new NoInsult],
             'platform' => ['bail', 'required', 'string', Rule::in(Platform::values())],
             'bio' => ['bail', 'nullable', 'required_without_all:interests,prompts', 'string', 'max:1000', self::NO_CONTACT, new NoAiInstruction],
             'interests' => ['nullable', 'array', 'max:10'],

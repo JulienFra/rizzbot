@@ -183,9 +183,13 @@ const contactEmails = props.legal.contactEmails;
                 <li>Les scores sont un avis automatique, pas une vérité sur toi.</li>
             </ul>
             <h2 class="text-lg font-semibold">Ce que l'IA refuse</h2>
-            <p>Si un profil laisse penser que la personne est mineure, ou si la demande est harcelante, le coach refuse et rien n'est enregistré.</p>
             <p>
-                Le coach ne fait que du Rizz : les consignes adressées à l'IA et les demandes sans rapport sont refusées, sans note ni enregistrement.
+                Si un profil laisse penser que la personne est mineure, ou si la demande est harcelante ou insultante, le coach refuse et rien n'est
+                enregistré.
+            </p>
+            <p>
+                Le coach ne fait que du Rizz : les consignes adressées à l'IA et les demandes sans rapport sont refusées, tout comme les messages
+                insultants, menaçants ou sexuels : pas de note, pas d'enregistrement.
             </p>
         </section>
 

@@ -2,9 +2,9 @@
 
 namespace App\Rules;
 
+use App\Support\PlainWords;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Support\Str;
 
 /**
  * Rejects text that openly gives orders to the AI, before any call is paid.
@@ -42,9 +42,7 @@ class NoAiInstruction implements ValidationRule
             return true;
         }
 
-        // Invisible characters would otherwise cut the words we look for.
-        $visible = (string) preg_replace('/[\p{Cf}\p{Mn}]+/u', '', $text);
-        $words = trim((string) preg_replace('/[^a-z0-9]+/', ' ', Str::lower(Str::ascii($visible))));
+        $words = PlainWords::from($text);
 
         foreach (self::ORDERS as $order) {
             if (preg_match($order, $words) === 1) {

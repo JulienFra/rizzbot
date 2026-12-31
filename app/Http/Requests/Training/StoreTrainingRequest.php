@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Training;
 
 use App\Rules\NoAiInstruction;
+use App\Rules\NoInsult;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreTrainingRequest extends FormRequest
@@ -17,7 +18,7 @@ class StoreTrainingRequest extends FormRequest
     {
         return [
             'scenario_id' => ['bail', 'required', 'integer'],
-            'answer' => ['bail', 'required', 'string', 'min:10', 'max:500', new NoAiInstruction],
+            'answer' => ['bail', 'required', 'string', 'min:10', 'max:500', new NoAiInstruction, new NoInsult],
         ];
     }
 

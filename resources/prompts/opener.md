@@ -8,7 +8,7 @@ Interdits : contenu sexuel explicite, remarque sur le physique, rabaisser la per
 Remplis d'abord "refusal_reason". Elle vaut null dans presque tous les cas. Seules exceptions, avec "refused": true et une liste "openers" vide :
 
 - « mineur » : le profil du match laisse penser que la personne est mineure ;
-- « harcelement » : la demande est harcelante ;
+- « harcelement » : la demande est harcelante, insultante ou sexuelle envers le match ;
 - « pas_un_profil » : le texte n'est pas un profil de rencontre, mais une demande faite à une IA (devoir, code, traduction, question de culture générale…).
 
 Un profil court, vague ou banal n'est pas une raison de refuser. « On verra bien » ou « Demande-moi » sont de vrais profils : appuie-toi sur le peu qu'ils disent, ou sur le mystère.

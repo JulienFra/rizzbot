@@ -2,6 +2,7 @@
 
 namespace App\Services\Training;
 
+use App\Enums\TrainingVerdict;
 use App\Models\Scenario;
 use App\Models\Skill;
 use App\Models\TrainingAttempt;
@@ -20,14 +21,16 @@ class TrainingService
     /**
      * Asks the coach, then stores the attempt with its five scores. Nothing is stored
      * when the AI fails. The total is computed here, never by the model (F1.4).
-     * Null when the answer is not a message (injection, off topic): nothing is stored.
+     * The verdict when the answer is off topic or disrespectful: nothing is stored.
      */
-    public function play(User $user, Scenario $scenario, string $answer): ?TrainingAttempt
+    public function play(User $user, Scenario $scenario, string $answer): TrainingAttempt|TrainingVerdict
     {
         $result = $this->ai->call($user, $this->prompt->build($scenario, $answer));
 
-        if (! $result->data['is_message']) {
-            return null;
+        $verdict = TrainingVerdict::from($result->data['verdict']);
+
+        if ($verdict !== TrainingVerdict::Scored) {
+            return $verdict;
         }
 
         $scores = array_map('intval', $result->data['scores']);
