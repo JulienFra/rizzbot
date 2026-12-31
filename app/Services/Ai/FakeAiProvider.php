@@ -19,6 +19,7 @@ class FakeAiProvider implements AiProvider
             default => $request->feature,
         }) {
             AiFeature::Training => [
+                'verdict' => 'ok',
                 'scores' => ['humour' => 7, 'originalite' => 6, 'personnalisation' => 5, 'confiance' => 8, 'respect' => 9],
                 'strengths' => ['Tu rebondis sur un détail du profil.'],
                 'improvements' => ['Termine par une question ouverte.'],

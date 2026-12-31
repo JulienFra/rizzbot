@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Training;
 
+use App\Rules\NoAiInstruction;
+use App\Rules\NoInsult;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreTrainingRequest extends FormRequest
@@ -11,12 +13,12 @@ class StoreTrainingRequest extends FormRequest
         return $this->user() !== null;
     }
 
-    /** @return array<string, list<string>> */
+    /** @return array<string, list<mixed>> */
     public function rules(): array
     {
         return [
             'scenario_id' => ['bail', 'required', 'integer'],
-            'answer' => ['bail', 'required', 'string', 'min:10', 'max:500'],
+            'answer' => ['bail', 'required', 'string', 'min:10', 'max:500', new NoAiInstruction, new NoInsult],
         ];
     }
 

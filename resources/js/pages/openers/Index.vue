@@ -28,6 +28,7 @@ function readDraft(): typeof empty {
 
 const form = useForm(readDraft());
 const errors = computed(() => usePage().props.errors as Record<string, string>);
+const interestError = computed(() => errors.value.interests ?? Object.entries(errors.value).find(([key]) => key.startsWith('interests.'))?.[1]);
 
 watch(
     () => form.data(),
@@ -106,7 +107,7 @@ const field = 'w-full rounded-md border border-input bg-background px-3 py-2 tex
 
                         <Label for="interests">Ses centres d'intérêt (séparés par des virgules)</Label>
                         <Input id="interests" v-model="form.interests" />
-                        <InputError :message="errors.interests || errors['interests.0']" />
+                        <InputError :message="interestError" />
 
                         <Label for="prompts">Ses réponses aux questions du profil</Label>
                         <textarea id="prompts" v-model="form.prompts" rows="3" maxlength="1000" :class="field" />
