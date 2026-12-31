@@ -3,6 +3,7 @@ import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
+import { useDraft } from '@/composables/useDraft';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, watch } from 'vue';
@@ -17,29 +18,11 @@ const props = defineProps<{
     demo: boolean;
 }>();
 
-const DRAFT = 'rizzbot.training.draft';
-
-function readDraft(): string {
-    try {
-        return localStorage.getItem(DRAFT) ?? '';
-    } catch {
-        return '';
-    }
-}
-
-const form = useForm({ answer: readDraft() });
+const draft = useDraft('training');
+const form = useForm({ answer: draft.read() });
 const errors = computed(() => usePage().props.errors as Record<string, string>);
 
-function saveDraft(answer: string) {
-    try {
-        if (answer) localStorage.setItem(DRAFT, answer);
-        else localStorage.removeItem(DRAFT);
-    } catch {
-        // Private browsing: the draft only stays in the page.
-    }
-}
-
-watch(() => form.answer, saveDraft);
+watch(() => form.answer, draft.save);
 
 function submit() {
     form.transform((data) => ({ ...data, scenario_id: props.scenario?.id, ...(props.chosenSkill ? { skill: props.chosenSkill } : {}) })).post(
@@ -49,7 +32,7 @@ function submit() {
             preserveScroll: 'errors',
             onSuccess: (page) => {
                 // An AI failure comes back with errors: keep the draft then.
-                if (!Object.keys(page.props.errors as object).length) saveDraft('');
+                if (!Object.keys(page.props.errors as object).length) draft.save('');
             },
         },
     );

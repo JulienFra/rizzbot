@@ -99,21 +99,21 @@ export const storedItems: StoredItem[] = [
         duration: 'Jusqu’à ce que tu le changes',
     },
     {
-        name: 'rizzbot.admin.draft',
+        name: 'rizzbot.admin.draft.…',
         kind: 'Stockage local',
         purpose: 'Garder le message en cours de l’administrateur sur la page de test de l’IA',
-        duration: 'Jusqu’à ce que le champ soit vidé',
+        duration: 'Jusqu’à ce que le champ soit vidé, ou la déconnexion',
     },
     {
-        name: 'rizzbot.training.draft',
+        name: 'rizzbot.training.draft.…',
         kind: 'Stockage local',
         purpose: 'Garder ta réponse au « Rizz du jour » si l’envoi échoue',
-        duration: 'Jusqu’à un envoi réussi',
+        duration: 'Jusqu’à un envoi réussi ou la déconnexion',
     },
     {
-        name: 'rizzbot.opener.draft',
+        name: 'rizzbot.opener.draft.…',
         kind: 'Stockage local',
         purpose: 'Garder ta saisie sur la page « Opener » si l’envoi échoue',
-        duration: 'Jusqu’à un envoi réussi',
+        duration: 'Jusqu’à un envoi réussi ou la déconnexion',
     },
 ];

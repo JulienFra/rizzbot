@@ -36,6 +36,8 @@ class RegisteredUserController extends Controller
             'age_confirmed_at' => now(),
         ]);
 
+        $request->countAccount();
+
         event(new Registered($user));
 
         Auth::login($user);
