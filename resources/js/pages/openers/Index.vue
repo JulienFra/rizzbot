@@ -11,12 +11,14 @@ import { computed, watch } from 'vue';
 const props = defineProps<{
     matches: { id: number; nickname: string; platform: string; openers: number; expires: string }[];
     platforms: { value: string; label: string }[];
+    tones: { value: string; label: string }[];
+    premium: boolean;
     remaining: number;
     demo: boolean;
 }>();
 
 const DRAFT = 'rizzbot.opener.draft';
-const empty = { nickname: '', platform: props.platforms[0].value, bio: '', interests: '', prompts: '' };
+const empty = { nickname: '', platform: props.platforms[0].value, tone: '', bio: '', interests: '', prompts: '' };
 
 function readDraft(): typeof empty {
     try {
@@ -45,6 +47,8 @@ watch(
 function submit() {
     form.transform((data) => ({
         ...data,
+        // The server refuses this field for a free user.
+        tone: props.premium && data.tone ? data.tone : undefined,
         interests: data.interests
             .split(',')
             .map((tag) => tag.trim())
@@ -112,6 +116,19 @@ const field = 'w-full rounded-md border border-input bg-background px-3 py-2 tex
                         <Label for="prompts">Ses réponses aux questions du profil</Label>
                         <textarea id="prompts" v-model="form.prompts" rows="3" maxlength="1000" :class="field" />
                         <InputError :message="errors.prompts" />
+
+                        <template v-if="premium">
+                            <Label for="tone">Ton des accroches</Label>
+                            <select id="tone" v-model="form.tone" :class="field">
+                                <option value="">Trois tons différents</option>
+                                <option v-for="t in tones" :key="t.value" :value="t.value">{{ t.label }}</option>
+                            </select>
+                            <InputError :message="errors.tone" />
+                        </template>
+                        <p v-else class="text-sm text-muted-foreground">
+                            Tu reçois trois tons différents. Avec
+                            <Link :href="route('pricing')" class="underline underline-offset-4">Premium</Link>, tu choisis le ton.
+                        </p>
 
                         <p v-if="errors.ai" class="text-sm text-destructive" role="alert">{{ errors.ai }}</p>
                         <Button type="submit" class="self-start" :disabled="form.processing || remaining === 0">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\AiFeature;
 use App\Enums\OpenerStatus;
+use App\Enums\OpenerTone;
 use App\Enums\Platform;
 use App\Http\Requests\Opener\StoreOpenerRequest;
 use App\Http\Requests\Opener\UpdateOpenerStatusRequest;
@@ -32,6 +33,8 @@ class OpenerController extends Controller
                 'expires' => $m->expires_at->toDateString(),
             ]),
             'platforms' => array_map(fn (Platform $p) => ['value' => $p->value, 'label' => $p->label()], Platform::cases()),
+            'tones' => array_map(fn (OpenerTone $t) => ['value' => $t->value, 'label' => $t->label()], OpenerTone::cases()),
+            'premium' => $request->user()->isPremium(),
             'remaining' => $quota->remaining($request->user(), AiFeature::Opener),
             'demo' => config('ai.driver') === 'fake',
         ]);
@@ -39,7 +42,7 @@ class OpenerController extends Controller
 
     public function store(StoreOpenerRequest $request, OpenerService $openers): RedirectResponse
     {
-        $match = $openers->generate($request->user(), $request->validated());
+        $match = $openers->generate($request->user(), $request->safe()->except('tone'), $request->enum('tone', OpenerTone::class));
 
         if ($match === null) {
             return back()->withInput()->withErrors(['ai' => 'Le coach ne peut pas proposer d’accroche pour ce profil. Rien n’a été enregistré.']);

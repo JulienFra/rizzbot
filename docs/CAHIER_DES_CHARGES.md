@@ -17,7 +17,7 @@ Le produit a deux fonctions :
 
 1. **L'entraînement quotidien (« le Rizz du jour »).** Chaque jour, l'utilisateur reçoit une situation de conversation (un message reçu, une bio de match, une relance après un silence…). Il écrit sa réponse et l'IA la note sur plusieurs compétences, avec des conseils. Au fil des jours, l'application montre son **évolution** par compétence.
    - Free : 1 Rizz par jour.
-   - Premium : 5 Rizz par jour.
+   - Premium : 5 Rizz par jour, et le choix de la compétence à travailler.
 2. **Le générateur d'accroche (« Opener »).** L'utilisateur colle le profil textuel d'un match (bio, centres d'intérêt, réponses aux questions du profil). L'IA propose **3 premiers messages** personnalisés, à partir du profil du match **et** du profil de l'utilisateur (rempli à l'inscription). L'utilisateur choisit l'accroche qu'il envoie, puis indique s'il a reçu une réponse.
 
 Le public visé : les 18-30 ans actifs sur Tinder, Bumble, Hinge…, qui manquent d'inspiration ou de confiance pour écrire.
@@ -37,7 +37,7 @@ Valeur du produit : on ne demande pas « écris-moi un message ». L'application
 |---|---|
 | **Visiteur** | Landing page, tarifs, pages légales, inscription, connexion |
 | **Utilisateur Free** | Profil, 1 Rizz par jour, 3 Openers par jour, son historique et son évolution |
-| **Utilisateur Premium** | Comme Free, avec 5 Rizz par jour et 20 Openers par jour |
+| **Utilisateur Premium** | Comme Free, avec 5 Rizz par jour et 20 Openers par jour. Choisit la compétence à travailler et le ton des accroches |
 | **Administrateur** | Tableau de bord des coûts, gestion des utilisateurs et de leur palier, gestion des scénarios, simulateur de pannes IA |
 
 Les quotas sont **provisoires**. Ils seront recalculés à partir des coûts observés (voir §8).
@@ -192,7 +192,7 @@ Côté Laravel, configurer **TrustProxies** pour faire confiance au proxy. Sinon
 ### O1 — Fonctionnalités IA centrales
 
 **F1. Rizz du jour (entraînement)**
-1. La page « Entraînement » affiche le scénario du jour, choisi parmi les scénarios actifs que l'utilisateur n'a pas encore joués, en privilégiant sa compétence la plus faible.
+1. La page « Entraînement » affiche le scénario du jour, choisi parmi les scénarios actifs que l'utilisateur n'a pas encore joués, en privilégiant sa compétence la plus faible. Un utilisateur Premium peut choisir la compétence.
 2. L'utilisateur écrit sa réponse (10 à 500 caractères) et l'envoie.
 3. Le serveur vérifie le quota, appelle le modèle avec `response_format` en JSON schema, puis **valide** la sortie (Laravel Validator : chaque score est un entier de 0 à 10 et les 5 compétences sont présentes).
 4. L'application enregistre une `TrainingAttempt` et 5 `AttemptScore`, et calcule `total_score` **côté code** (moyenne pondérée × 10). Ce calcul ne vient pas du modèle.

@@ -9,16 +9,18 @@ use App\Models\User;
 /**
  * Scenario of the day (F1.1): active, fitting who the user wants to talk to, not played
  * yet, on the weakest skill first. Same answer until the user plays, so that reloading
- * the page never changes the exercise.
+ * the page never changes the exercise. Premium can choose the skill instead.
  */
 class ScenarioPicker
 {
     public function __construct(private readonly ProgressStats $stats) {}
 
-    public function for(User $user): ?Scenario
+    public function for(User $user, ?string $skill = null): ?Scenario
     {
         $lookingFor = $user->datingProfile()->first()?->looking_for ?? LookingFor::Everyone;
-        $candidates = fn () => Scenario::active()->forLookingFor($lookingFor)->with('skillFocus')->orderBy('difficulty')->orderBy('id');
+        $candidates = fn () => Scenario::active()->forLookingFor($lookingFor)->with('skillFocus')
+            ->when($skill, fn ($q) => $q->whereRelation('skillFocus', 'slug', $skill))
+            ->orderBy('difficulty')->orderBy('id');
 
         $new = $candidates()->whereDoesntHave('attempts', fn ($q) => $q->where('user_id', $user->id))->get();
 

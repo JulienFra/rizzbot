@@ -37,6 +37,12 @@ class FakeAiProvider implements AiProvider
             AiFeature::Diagnostic => ['reply' => 'Le coach est prêt.'],
         };
 
+        // One tone asked (Premium): the three openers follow it.
+        $tones = data_get($request->schema, 'properties.openers.items.properties.tone.enum', []);
+        if (count($tones) === 1) {
+            data_set($data, 'openers.*.tone', $tones[0]);
+        }
+
         return new AiResponse(
             content: json_encode($data, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
             model: self::MODEL,

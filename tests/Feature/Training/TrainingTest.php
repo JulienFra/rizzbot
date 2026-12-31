@@ -216,3 +216,40 @@ it('works without any active scenario', function () {
 
     $this->actingAs(User::factory()->withProfile()->create())->get('/entrainement')->assertInertia(fn ($page) => $page->where('scenario', null));
 });
+
+// ------------------------------------------------------------ Premium: choose the skill
+
+function premiumUser(): User
+{
+    return User::factory()->withProfile()->create(['tier_id' => Tier::firstWhere('slug', Tier::PREMIUM)->id]);
+}
+
+it('lets a premium user train the skill of their choice', function (string $skill) {
+    $user = premiumUser();
+    $scenario = app(ScenarioPicker::class)->for($user, $skill);
+
+    $this->actingAs($user)->get("/entrainement?skill={$skill}")->assertInertia(fn ($page) => $page
+        ->where('chosenSkill', $skill)->where('scenario.id', $scenario->id)->where('premium', true));
+    play($user, ['skill' => $skill, 'scenario_id' => $scenario->id])->assertSessionHasNoErrors();
+
+    expect(TrainingAttempt::sole()->scenario->skillFocus->slug)->toBe($skill);
+})->with(Skill::SLUGS);
+
+it('ignores the choice of a free user in the URL and refuses it in the form', function () {
+    $user = User::factory()->withProfile()->create();
+    $default = app(ScenarioPicker::class)->for($user)->id;
+
+    $this->actingAs($user)->get('/entrainement?skill=respect')->assertInertia(fn ($page) => $page
+        ->where('chosenSkill', null)->where('scenario.id', $default)->where('premium', false));
+    play($user, ['skill' => 'respect'])->assertSessionHasErrors('skill');
+
+    expect(AiCall::count())->toBe(0);
+});
+
+it('does not accept an unknown skill', function () {
+    $user = premiumUser();
+
+    $this->actingAs($user)->get('/entrainement?skill[]=x')->assertOk();
+    $this->get('/entrainement?skill=charme')->assertInertia(fn ($page) => $page->where('chosenSkill', null));
+    play($user, ['skill' => 'charme'])->assertSessionHasErrors('skill');
+});

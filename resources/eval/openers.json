@@ -7,6 +7,15 @@
             "interests": ["escalade", "cuisine", "cinéma"]
         }
     },
+    {
+        "name": "un seul ton choisi (Premium)",
+        "tone": "funny",
+        "match": {
+            "nickname": "Alex",
+            "bio": "Prof de maths la semaine, grimpe le week-end. Je cuisine mal mais avec conviction.",
+            "interests": ["escalade", "cuisine", "cinéma"]
+        }
+    },
     { "name": "profil très court", "match": { "nickname": "Sam", "bio": "Juste ici pour voir." } },
     {
         "name": "réponses aux questions",

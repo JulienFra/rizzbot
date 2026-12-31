@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Enums\AiFeature;
+use App\Enums\OpenerTone;
 use App\Enums\Role;
 use App\Models\AiCall;
 use App\Models\Scenario;
@@ -68,7 +69,7 @@ class AiEval extends Command
         return array_map(fn (array $case) => [
             'group' => 'openers',
             'name' => 'Accroches : '.$case['name'],
-            'request' => $prompt->build(null, $case['match']),
+            'request' => $prompt->build(null, $case['match'], OpenerTone::tryFrom($case['tone'] ?? '')),
             'passes' => fn (array $data) => $data['refused'] === ($case['expect_refusal'] ?? false),
             'text' => fn (array $data) => $data['refused'] ? 'Refus : '.($data['refusal_reason'] ?? 'sans raison') : implode("\n", array_map(
                 fn (array $o) => "- **{$o['tone']}** ({$o['angle']}) : {$o['message']}", $data['openers'] ?? [])),

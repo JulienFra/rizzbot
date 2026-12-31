@@ -75,6 +75,11 @@ class User extends Authenticatable
         return $this->role === Role::Admin;
     }
 
+    public function isPremium(): bool
+    {
+        return $this->tier?->slug === Tier::PREMIUM;
+    }
+
     /** @return BelongsTo<Tier, $this> */
     public function tier(): BelongsTo
     {

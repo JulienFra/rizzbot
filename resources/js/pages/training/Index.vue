@@ -4,12 +4,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, watch } from 'vue';
 
 const props = defineProps<{
     scenario: { id: number; title: string; context: string; difficulty: number; skill: string } | null;
     attempts: { id: number; title: string; total: number; played_on: string }[];
+    skills: { slug: string; name: string }[];
+    chosenSkill: string | null;
+    premium: boolean;
     remaining: number;
     demo: boolean;
 }>();
@@ -39,14 +42,22 @@ function saveDraft(answer: string) {
 watch(() => form.answer, saveDraft);
 
 function submit() {
-    form.transform((data) => ({ ...data, scenario_id: props.scenario?.id })).post(route('training.store'), {
-        // Stay in place on an error, start at the top of the result page.
-        preserveScroll: 'errors',
-        onSuccess: (page) => {
-            // An AI failure comes back with errors: keep the draft then.
-            if (!Object.keys(page.props.errors as object).length) saveDraft('');
+    form.transform((data) => ({ ...data, scenario_id: props.scenario?.id, ...(props.chosenSkill ? { skill: props.chosenSkill } : {}) })).post(
+        route('training.store'),
+        {
+            // Stay in place on an error, start at the top of the result page.
+            preserveScroll: 'errors',
+            onSuccess: (page) => {
+                // An AI failure comes back with errors: keep the draft then.
+                if (!Object.keys(page.props.errors as object).length) saveDraft('');
+            },
         },
-    });
+    );
+}
+
+function chooseSkill(event: Event) {
+    const skill = (event.target as HTMLSelectElement).value;
+    router.get(route('training.index'), skill ? { skill } : {}, { preserveState: true, preserveScroll: true, replace: true });
 }
 
 const levels = ['', 'Facile', 'Moyen', 'Difficile'];
@@ -63,6 +74,24 @@ const date = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString('fr
             </p>
             <p v-if="demo" class="rounded-md border border-dashed px-3 py-2 text-sm">
                 Mode démonstration : aucune IA n'est branchée, les notes et les conseils sont toujours les mêmes.
+            </p>
+
+            <div v-if="premium && remaining > 0" class="flex flex-col gap-2">
+                <Label for="skill">Compétence à travailler</Label>
+                <select
+                    id="skill"
+                    :value="chosenSkill ?? ''"
+                    class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                    @change="chooseSkill"
+                >
+                    <option value="">Au choix du coach (ta plus faible)</option>
+                    <option v-for="s in skills" :key="s.slug" :value="s.slug">{{ s.name }}</option>
+                </select>
+                <InputError :message="errors.skill" />
+            </div>
+            <p v-else-if="!premium" class="text-sm text-muted-foreground">
+                Le coach choisit ta compétence la plus faible. Avec
+                <Link :href="route('pricing')" class="underline underline-offset-4">Premium</Link>, c'est toi qui choisis.
             </p>
 
             <Card v-if="scenario">
