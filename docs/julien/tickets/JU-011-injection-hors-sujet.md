@@ -1,6 +1,6 @@
 # JU-011, injections, hors sujet et insultes
 
-Statut : en revue.
+Statut : terminé (PR #31).
 
 Demande : « je ne veux pas d'injection ou de chat autre que le rizz », puis « pas d'insultes, que ça soit assez respectueux ».
 

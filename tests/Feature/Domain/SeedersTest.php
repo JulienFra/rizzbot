@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\LookingFor;
 use App\Models\AiCall;
 use App\Models\MatchProfile;
 use App\Models\Scenario;
@@ -48,7 +49,7 @@ it('can run the reference data seeder twice', function () {
     $this->seed(ReferenceDataSeeder::class);
     $this->seed(ReferenceDataSeeder::class);
 
-    expect(Tier::count())->toBe(2)->and(Skill::count())->toBe(5)->and(Scenario::count())->toBe(20);
+    expect(Tier::count())->toBe(2)->and(Skill::count())->toBe(5)->and(Scenario::count())->toBe(60);
 });
 
 it('does not create demo accounts in production without DEMO_PASSWORD', function () {
@@ -73,3 +74,11 @@ it('uses DEMO_PASSWORD for the demo accounts when it is set', function () {
     expect(Hash::check('a-demo-password', $user->password))->toBeTrue()
         ->and(Hash::check('password', $user->password))->toBeFalse();
 });
+
+it('has at least 7 exercises per skill for every preference', function (LookingFor $choice) {
+    $this->seed(ReferenceDataSeeder::class);
+
+    $counts = Scenario::active()->forLookingFor($choice)->get()->countBy('skill_focus_id');
+
+    expect($counts)->toHaveCount(5)->and($counts->min())->toBeGreaterThanOrEqual(7);
+})->with(LookingFor::cases());

@@ -47,7 +47,7 @@ Créés par `php artisan migrate --seed` (`DemoSeeder`) :
 
 - **En local**, le mot de passe est `password` (si `DEMO_PASSWORD` est vide).
 - **En production**, le mot de passe est celui de `DEMO_PASSWORD` dans le `.env` du VPS. Il n'est pas écrit dans le dépôt, qui est public : il est communiqué au professeur pour la revue. Sans `DEMO_PASSWORD`, le seeder refuse de créer les comptes.
-- Les données de référence (2 paliers, 5 compétences, 20 scénarios) viennent de `ReferenceDataSeeder`, qu'on peut relancer sans risque.
+- Les données de référence (2 paliers, 5 compétences, 60 scénarios) viennent de `ReferenceDataSeeder`, qu'on peut relancer sans risque.
 
 ## L'IA
 

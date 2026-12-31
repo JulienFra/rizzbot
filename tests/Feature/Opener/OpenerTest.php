@@ -1,9 +1,11 @@
 <?php
 
 use App\Enums\OpenerStatus;
+use App\Enums\OpenerTone;
 use App\Models\AiCall;
 use App\Models\MatchProfile;
 use App\Models\Opener;
+use App\Models\Tier;
 use App\Models\User;
 use App\Services\Ai\AiProvider;
 use App\Services\Ai\AiRequest;
@@ -163,4 +165,34 @@ it('says on the screen when no real model is behind the answers', function () {
 
     config(['ai.driver' => 'openrouter']);
     $this->get('/openers')->assertInertia(fn ($page) => $page->where('demo', false));
+});
+
+// ------------------------------------------------------------ Premium: choose the tone
+
+it('gives a premium user three openers in the tone of their choice', function (OpenerTone $tone) {
+    $spy = spyProvider();
+    $user = User::factory()->withProfile()->create(['tier_id' => Tier::firstWhere('slug', Tier::PREMIUM)->id]);
+
+    $this->actingAs($user)->post('/openers', matchInput(['tone' => $tone->value]))->assertSessionHasNoErrors();
+
+    expect(Opener::pluck('tone')->all())->toBe([$tone, $tone, $tone])
+        ->and($spy->request->system)->toContain("le ton {$tone->value}");
+})->with(OpenerTone::cases());
+
+it('refuses the tone of a free user and an unknown tone', function (string $tier, string $tone) {
+    $user = User::factory()->withProfile()->create(['tier_id' => Tier::firstWhere('slug', $tier)->id]);
+
+    $this->actingAs($user)->post('/openers', matchInput(['tone' => $tone]))->assertSessionHasErrors('tone');
+
+    expect(AiCall::count())->toBe(0);
+})->with([[Tier::FREE, 'funny'], [Tier::PREMIUM, 'vulgaire']]);
+
+it('rejects an answer in another tone than the one chosen', function () {
+    $opener = ['message' => 'Salut', 'angle' => 'Brunch', 'tone' => 'kind'];
+    spyProvider(['refused' => false, 'refusal_reason' => null, 'openers' => [$opener, $opener, $opener]]);
+    $user = User::factory()->withProfile()->create(['tier_id' => Tier::firstWhere('slug', Tier::PREMIUM)->id]);
+
+    $this->actingAs($user)->post('/openers', matchInput(['tone' => 'funny']))->assertSessionHasErrors('ai');
+
+    expect(Opener::count())->toBe(0);
 });

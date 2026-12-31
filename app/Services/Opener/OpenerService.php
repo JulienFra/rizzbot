@@ -2,6 +2,7 @@
 
 namespace App\Services\Opener;
 
+use App\Enums\OpenerTone;
 use App\Models\MatchProfile;
 use App\Models\User;
 use App\Services\Ai\AiClient;
@@ -20,9 +21,9 @@ class OpenerService
      *
      * @param  array<string, mixed>  $match
      */
-    public function generate(User $user, array $match): ?MatchProfile
+    public function generate(User $user, array $match, ?OpenerTone $tone = null): ?MatchProfile
     {
-        $result = $this->ai->call($user, $this->prompt->build($user->datingProfile, $match));
+        $result = $this->ai->call($user, $this->prompt->build($user->datingProfile, $match, $tone));
 
         if ($result->data['refused']) {
             return null;

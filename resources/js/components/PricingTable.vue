@@ -30,6 +30,14 @@ const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : 
                         <Check class="mt-0.5 size-4 shrink-0" aria-hidden="true" />{{ plural(t.opener, 'Opener', 'Openers') }} par jour, 3 messages à
                         chaque fois
                     </li>
+                    <template v-if="t.slug === 'premium'">
+                        <li class="flex gap-2 font-medium">
+                            <Check class="mt-0.5 size-4 shrink-0" aria-hidden="true" />Tu choisis la compétence à travailler
+                        </li>
+                        <li class="flex gap-2 font-medium">
+                            <Check class="mt-0.5 size-4 shrink-0" aria-hidden="true" />Tu choisis le ton de tes messages
+                        </li>
+                    </template>
                     <li class="flex gap-2"><Check class="mt-0.5 size-4 shrink-0" aria-hidden="true" />Tes courbes et tout ton historique</li>
                 </ul>
                 <div class="mt-auto">
