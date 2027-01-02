@@ -2,7 +2,8 @@
 import AiBadge from '@/components/AiBadge.vue';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import type { SharedData } from '@/types';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 
 defineProps<{
     attempt: {
@@ -17,6 +18,8 @@ defineProps<{
     };
     demo: boolean;
 }>();
+
+const { premium } = usePage<SharedData>().props;
 </script>
 
 <template>
@@ -92,7 +95,10 @@ defineProps<{
                 </CardContent>
             </Card>
 
-            <Link :href="route('training.index')" class="text-sm underline underline-offset-4">Retour au Rizz du jour</Link>
+            <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link :href="route('training.index')" class="underline underline-offset-4">Retour au Rizz du jour</Link>
+                <Link v-if="premium" :href="route('improve.index')" class="underline underline-offset-4">S'améliorer</Link>
+            </div>
         </div>
     </AppLayout>
 </template>

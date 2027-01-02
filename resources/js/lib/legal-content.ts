@@ -111,6 +111,12 @@ export const storedItems: StoredItem[] = [
         duration: 'Jusqu’à un envoi réussi ou la déconnexion',
     },
     {
+        name: 'rizzbot.improve.draft.…',
+        kind: 'Stockage local',
+        purpose: 'Garder ta réponse sur la page « S’améliorer » si l’envoi échoue',
+        duration: 'Jusqu’à un envoi réussi ou la déconnexion',
+    },
+    {
         name: 'rizzbot.opener.draft.…',
         kind: 'Stockage local',
         purpose: 'Garder ta saisie sur la page « Opener » si l’envoi échoue',

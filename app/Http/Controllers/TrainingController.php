@@ -6,7 +6,6 @@ use App\Enums\AiFeature;
 use App\Enums\TrainingVerdict;
 use App\Http\Requests\Training\StoreTrainingRequest;
 use App\Models\AttemptScore;
-use App\Models\Skill;
 use App\Models\TrainingAttempt;
 use App\Services\QuotaService;
 use App\Services\Training\ScenarioPicker;
@@ -25,27 +24,15 @@ class TrainingController extends Controller
     public function index(Request $request, ScenarioPicker $picker, QuotaService $quota): Response
     {
         $user = $request->user();
-        // A choice in the URL that is unknown or not allowed is simply ignored.
-        $skill = $user->isPremium() && in_array($request->query('skill'), Skill::SLUGS, true) ? $request->query('skill') : null;
-        $scenario = $picker->for($user, $skill);
 
         return Inertia::render('training/Index', [
-            'scenario' => $scenario === null ? null : [
-                'id' => $scenario->id,
-                'title' => $scenario->title,
-                'context' => $scenario->context,
-                'difficulty' => $scenario->difficulty,
-                'skill' => $scenario->skillFocus->name,
-            ],
+            'scenario' => $picker->for($user)?->toExercise(),
             'attempts' => $user->trainingAttempts()->with('scenario')->latest('id')->limit(10)->get()->map(fn (TrainingAttempt $a) => [
                 'id' => $a->id,
                 'title' => $a->scenario->title,
                 'total' => $a->total_score,
                 'played_on' => $a->played_on->toDateString(),
             ]),
-            'skills' => Skill::orderBy('id')->get(['slug', 'name']),
-            'chosenSkill' => $skill,
-            'premium' => $user->isPremium(),
             'remaining' => $quota->remaining($user, AiFeature::Training),
             'demo' => config('ai.driver') === 'fake',
         ]);
@@ -53,7 +40,7 @@ class TrainingController extends Controller
 
     public function store(StoreTrainingRequest $request, ScenarioPicker $picker, TrainingService $training): RedirectResponse
     {
-        $scenario = $picker->for($request->user(), $request->validated('skill'));
+        $scenario = $picker->for($request->user());
 
         // The exercise is chosen by the server: another id means the page is out of date.
         if ($scenario === null || $scenario->id !== $request->integer('scenario_id')) {

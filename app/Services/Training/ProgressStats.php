@@ -98,25 +98,28 @@ class ProgressStats
     }
 
     /**
-     * Skill ids of the last 30 days, weakest first. The scenario picker uses the same list,
-     * so the exercise of the day matches what the page advises.
+     * Average of each skill over the last 30 days, weakest first. The scenario picker leaves
+     * out today, so that the Rizz du jour does not move during the day.
      *
-     * @return list<int>
+     * @return array<int, float> by skill id
      */
-    public function skillsFromWeakest(User $user): array
+    public function averages(User $user, bool $beforeToday = false): array
     {
         return AttemptScore::query()
             ->whereHas('attempt', fn ($q) => $q->where('user_id', $user->id)
-                ->where('played_on', '>=', $this->today()->subDays(self::DAYS - 1)->toDateString()))
+                ->where('played_on', '>=', $this->today()->subDays(self::DAYS - 1)->toDateString())
+                ->when($beforeToday, fn ($q) => $q->where('played_on', '<', $this->today()->toDateString())))
             ->groupBy('skill_id')
             ->orderByRaw('avg(score), skill_id')
-            ->pluck('skill_id')
+            ->selectRaw('skill_id, avg(score) as average')
+            ->toBase()->pluck('average', 'skill_id')
+            ->map(fn ($average) => (float) $average)
             ->all();
     }
 
     public function weakestSkill(User $user): ?string
     {
-        $id = $this->skillsFromWeakest($user)[0] ?? null;
+        $id = array_key_first($this->averages($user));
 
         return $id === null ? null : Skill::find($id)?->name;
     }

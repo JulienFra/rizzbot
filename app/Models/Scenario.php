@@ -31,6 +31,16 @@ class Scenario extends Model
         return $this->belongsTo(Skill::class, 'skill_focus_id');
     }
 
+    /**
+     * What the exercise pages show.
+     *
+     * @return array{id: int, title: string, context: string, difficulty: int, skill: string}
+     */
+    public function toExercise(): array
+    {
+        return [...$this->only(['id', 'title', 'context', 'difficulty']), 'skill' => $this->skillFocus->name];
+    }
+
     /** @return HasMany<TrainingAttempt, $this> */
     public function attempts(): HasMany
     {
