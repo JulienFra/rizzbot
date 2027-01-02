@@ -32,7 +32,8 @@ const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : 
                     </li>
                     <template v-if="t.slug === 'premium'">
                         <li class="flex gap-2 font-medium">
-                            <Check class="mt-0.5 size-4 shrink-0" aria-hidden="true" />Tu choisis la compétence à travailler
+                            <Check class="mt-0.5 size-4 shrink-0" aria-hidden="true" />Un onglet « S'améliorer » : tu choisis la compétence à
+                            travailler
                         </li>
                         <li class="flex gap-2 font-medium">
                             <Check class="mt-0.5 size-4 shrink-0" aria-hidden="true" />Tu choisis le ton de tes messages

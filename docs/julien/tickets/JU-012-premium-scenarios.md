@@ -1,6 +1,6 @@
 # JU-012, avantages Premium et situations
 
-Statut : en revue.
+Statut : terminé (PR #32).
 
 Constat : Premium n'offrait que des quotas plus hauts, et 20 situations étaient épuisées en 3 à 4 jours à 5 par jour.
 

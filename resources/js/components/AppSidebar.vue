@@ -4,10 +4,11 @@ import NavUser from '@/components/NavUser.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem, type SharedData } from '@/types';
 import { usePage } from '@inertiajs/vue3';
-import { ChartColumn, Dumbbell, LayoutGrid, MessageCircleHeart, ScrollText, Settings2, Theater, TrendingUp, Users } from 'lucide-vue-next';
+import { ChartColumn, Dumbbell, LayoutGrid, MessageCircleHeart, ScrollText, Settings2, Target, Theater, TrendingUp, Users } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
 
-const isAdmin = usePage<SharedData>().props.auth.user.role === 'admin';
+const { auth, premium } = usePage<SharedData>().props;
+const isAdmin = auth.user.role === 'admin';
 
 const mainNavItems: NavItem[] = [
     {
@@ -16,6 +17,7 @@ const mainNavItems: NavItem[] = [
         icon: LayoutGrid,
     },
     { title: 'Rizz du jour', href: '/entrainement', icon: Dumbbell },
+    ...(premium ? [{ title: "S'améliorer", href: '/ameliorer', icon: Target }] : []),
     { title: 'Mon évolution', href: '/evolution', icon: TrendingUp },
     { title: 'Opener', href: '/openers', icon: MessageCircleHeart },
     ...(isAdmin

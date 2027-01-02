@@ -42,6 +42,8 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
+            // Only shows or hides the Premium tab: every Premium action is checked again.
+            'premium' => (bool) $request->user()?->isPremium(),
             'auth' => [
                 'user' => $request->user(),
             ],

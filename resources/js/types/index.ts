@@ -25,9 +25,19 @@ export interface TierOffer {
     opener: number;
 }
 
+/** A training situation, as the exercise pages show it. */
+export interface Exercise {
+    id: number;
+    title: string;
+    context: string;
+    difficulty: number;
+    skill: string;
+}
+
 export interface SharedData extends PageProps {
     name: string;
     quote: { message: string; author: string };
+    premium: boolean;
     auth: Auth;
     ziggy: {
         location: string;
