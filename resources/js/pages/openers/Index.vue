@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useDraft } from '@/composables/useDraft';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { computed, watch } from 'vue';
@@ -17,12 +18,12 @@ const props = defineProps<{
     demo: boolean;
 }>();
 
-const DRAFT = 'rizzbot.opener.draft';
+const draft = useDraft('opener');
 const empty = { nickname: '', platform: props.platforms[0].value, tone: '', bio: '', interests: '', prompts: '' };
 
 function readDraft(): typeof empty {
     try {
-        return { ...empty, ...JSON.parse(localStorage.getItem(DRAFT) ?? '{}') };
+        return { ...empty, ...JSON.parse(draft.read() || '{}') };
     } catch {
         return empty;
     }
@@ -34,13 +35,7 @@ const interestError = computed(() => errors.value.interests ?? Object.entries(er
 
 watch(
     () => form.data(),
-    (data) => {
-        try {
-            localStorage.setItem(DRAFT, JSON.stringify(data));
-        } catch {
-            // Private browsing: the draft only stays in the page.
-        }
-    },
+    (data) => draft.save(JSON.stringify(data)),
     { deep: true },
 );
 
@@ -58,11 +53,7 @@ function submit() {
         onSuccess: (page) => {
             // A refusal or an AI failure comes back with errors: keep the draft then.
             if (!(page.props.errors as Record<string, string>).ai) {
-                try {
-                    localStorage.removeItem(DRAFT);
-                } catch {
-                    // Nothing to remove.
-                }
+                draft.save('');
             }
         },
     });

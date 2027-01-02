@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useDraft } from '@/composables/useDraft';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { computed, watch } from 'vue';
@@ -17,30 +18,12 @@ const props = defineProps<{
     reply: string | null;
 }>();
 
-const DRAFT = 'rizzbot.admin.draft';
-
-function readDraft(): string {
-    try {
-        return localStorage.getItem(DRAFT) ?? '';
-    } catch {
-        return '';
-    }
-}
-
+const draft = useDraft('admin');
 const simulationForm = useForm({ simulation: props.simulation });
-const testForm = useForm({ message: readDraft() });
+const testForm = useForm({ message: draft.read() });
 const aiError = computed(() => (usePage().props.errors as Record<string, string>).ai);
 
-watch(
-    () => testForm.message,
-    (message) => {
-        try {
-            localStorage.setItem(DRAFT, message);
-        } catch {
-            // Private browsing: the draft only stays in the page.
-        }
-    },
-);
+watch(() => testForm.message, draft.save);
 
 const save = () => simulationForm.put(route('admin.simulation'), { preserveScroll: true });
 const send = () => testForm.post(route('admin.test'), { preserveScroll: true });
